@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1e4a7a" />
+    <title>Mon Tableau de Bord — Capsule Vidéo (Démo)</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="icons/LogoBleu.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        .demo-ribbon {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            text-align: center;
+            padding: 6px 16px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .demo-ribbon a {
+            color: white;
+            text-decoration: underline;
+            margin-left: 8px;
+            opacity: 0.85;
+        }
+
+        .capsule-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 99px;
+            padding: 4px 14px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .capsule-status-badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #6dff9e;
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        /* Tabs System - Copied from main dashboard */
+        .tabs-header {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 20px;
+            background: var(--gray-100);
+            padding: 4px;
+            border-radius: 12px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 10px 4px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--gray-500);
+            cursor: pointer;
+            border-radius: 9px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: var(--blue-dark);
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .meta-chip {
+            background: var(--blue-pale);
+            color: var(--blue-dark);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 99px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Bandeau démo -->
+    <div class="demo-ribbon">
+        🎬 Mode démonstration
+        <a href="index.html">← Retour à l'application réelle</a>
+    </div>
+
+    <div class="app-shell">
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-wrap">
+                <img src="icons/LogoBleu.png" alt="Logo" />
+            </div>
+            <div>
+                <h1>Ma Capsule</h1>
+                <span class="subtitle">Tableau de bord (Démo)</span>
+            </div>
+            <button class="header-back" id="logoutBtn" title="Se déconnecter" style="margin-left:auto;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                        d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0v2z" />
+                    <path fill-rule="evenodd"
+                        d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3z" />
+                </svg>
+            </button>
+        </header>
+
+        <!-- Page Content -->
+        <main class="page" id="mainPage">
+
+            <div class="dashboard-hero" style="display:flex; flex-direction:column; align-items:center;">
+                <p style="font-size:0.95rem;opacity:0.8;margin-bottom:4px; margin-top:0;">Bonjour,</p>
+                <p class="hero-name" id="heroName" style="margin:0 0 10px 0;">Émilie</p>
+
+                <button class="btn btn-secondary btn-sm" id="editProfileBtn"
+                    style="background: rgba(255,255,255,0.15); color:white; border:1px solid rgba(255,255,255,0.35); font-size: 0.8rem; padding: 6px 12px; gap: 6px; margin-bottom:15px;"
+                    title="Modifier mon profil">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                        <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                    </svg>
+                    Mon Profil
+                </button>
+
+                <!-- Badge capsule active -->
+                <div class="capsule-status-badge">
+                    <span class="dot"></span>
+                    Capsule active
+                </div>
+
+                <button class="record-btn-hero" id="recordBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                        viewBox="0 0 16 16">
+                        <path
+                            d="M0 5a2 2 0 0 1 2-2h7.5a2 2 0 0 1 1.983 1.738l3.11-1.382A1 1 0 0 1 16 4.269v7.462a1 1 0 0 1-1.406.913l-3.111-1.382A2 2 0 0 1 9.5 13H2a2 2 0 0 1-2-2V5z" />
+                    </svg>
+                    Enregistrer une nouvelle Capsule
+                </button>
+
+                <!-- Bouton Script -->
+                <a href="script.html" class="btn btn-secondary btn-sm"
+                    style="display:inline-flex; background: rgba(255,255,255,0.15); color:white; border:1px solid rgba(255,255,255,0.35); margin-top:10px; gap:8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 1.586L10.5 1.793 4.793 7.5l-1.202 3.006 3.006-1.201L12.793 4.086z"/>
+                    </svg>
+                    📝 Préparer mon script
+                </a>
+
+                <a href="tutoriel.html" class="btn btn-secondary btn-sm"
+                    style="display:inline-flex; background: rgba(255,255,255,0.2); color:white; border:1px solid rgba(255,255,255,0.4); margin-top:10px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        viewBox="0 0 16 16">
+                        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
+                        <path
+                            d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z" />
+                    </svg>
+                    Voir le tutoriel
+                </a>
+            </div>
+
+            <!-- Scientific Study Banner -->
+            <div class="scientific-study-banner">
+                <div class="banner-content">
+                    <div class="banner-text">
+                        Votre expérience est précieuse !
+                    </div>
+                    <a href="https://forms.gle/aabmcGzSEFjXtYnd7" target="_blank" rel="noopener" class="banner-link">
+                        Je participe
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Current Capsules -->
+            <p class="section-title">Mes Capsules</p>
+            <div class="card" id="capsuleCard">
+                <div id="tabsHeader" class="tabs-header">
+                    <button class="tab-btn active" data-tab="active">Ma capsule actuelle</button>
+                    <button class="tab-btn" data-tab="previous">Capsule précédente</button>
+                </div>
+
+                <div id="playerGroup">
+                    <div class="video-container">
+                        <video id="capsulePlayer" src="DAP Marie 24:03:2026.mp4" controls playsinline
+                            preload="metadata">
+                        </video>
+                    </div>
+                    <div class="capsule-meta mt-8" id="capsuleMeta">
+                        <span class="meta-chip" id="dateChip">📅 24 mars 2026</span>
+                        <span class="meta-chip" id="durationChip">⏱ …</span>
+                        <span class="meta-chip" id="versionChip">✨ Actuelle</span>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="info-box" style="margin-bottom:12px;">
+                        ℹ️ En mode démo, la vidéo est chargée directement — dans la version réelle, elle est chiffrée
+                        avec votre PIN et ne quitte jamais votre appareil.
+                    </div>
+                    <button class="btn btn-danger btn-sm" id="deleteBtn" style="width:100%;" disabled
+                        title="Indisponible en demo">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            viewBox="0 0 16 16">
+                            <path
+                                d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1H2.5zm3 4a.5.5 0 0 1 1 0v6a.5.5 0 0 1-1 0V5zm2.5 0a.5.5 0 0 1 1 0v6a.5.5 0 0 1-1 0V5z" />
+                        </svg>
+                        Supprimer cette version
+                    </button>
+                </div>
+            </div>
+
+            <!-- Info DAP -->
+            <p class="section-title">Informations</p>
+            <div class="card-muted" style="font-size:0.85rem;color:var(--gray-600);line-height:1.6;">
+                Les <strong>Directives Anticipées en Psychiatrie</strong> (DAP) vous permettent d'exprimer vos souhaits
+                concernant vos soins en cas de crise, quand vous n'êtes plus en mesure de le faire vous-même.
+                <div class="divider"></div>
+                <span style="color:var(--blue-dark);font-weight:600;">Durée recommandée :</span> 2 à 5 minutes.<br>
+                <span style="color:var(--blue-dark);font-weight:600;">Phases :</span> Identification · Date · Pathologie
+                & Traitement · Signes d'alertes · Repères, Souhaits & Ressources en cas de crise · Directives · Message
+                d'espoir.
+
+                <div class="divider"></div>
+                <strong style="color:var(--primary-color);">Étape préalable : Vos DAP à l'écrit</strong><br>
+                Avant d'enregistrer votre capsule vidéo, il est recommandé de rédiger vos DAP. Vous pouvez utiliser le
+                <a href="https://www.psycom.org/agir/la-defense-des-droits/kit-mon-gps/#telecharger-le-livret-mon-gps-697d5fd9e384f"
+                    target="_blank" rel="noopener"
+                    style="color:var(--primary-color);font-weight:600;text-decoration:underline;">Kit Mon GPS
+                    (Psycom)</a>.
+
+                <p style="margin-top: 8px; margin-bottom: 4px; font-weight: 600;">Livrets interactifs remplissables :
+                </p>
+                <ul style="margin: 0; padding-left: 20px;">
+                    <li><strong>Adultes :</strong> <a
+                            href="https://www.psycom.org/wp-content/uploads/2023/11/PSYCOM_GPS_VF_INTERACTIF_2023.pdf"
+                            target="_blank" rel="noopener"
+                            style="color:var(--primary-color);text-decoration:underline;">Livret</a> | <a
+                            href="https://www.psycom.org/wp-content/uploads/2023/11/PSYCOM_PRISM_monGPS_NOTICE_Usagers.pdf"
+                            target="_blank" rel="noopener"
+                            style="color:var(--primary-color);text-decoration:underline;">Notice</a></li>
+                    <li><strong>Ados/Jeunes :</strong> <a
+                            href="https://www.psycom.org/wp-content/uploads/2023/11/PSYCOM_GPS_ADOS_INTERACTIF_2023.pdf"
+                            target="_blank" rel="noopener"
+                            style="color:var(--primary-color);text-decoration:underline;">Livret</a> | <a
+                            href="https://www.psycom.org/wp-content/uploads/2024/04/PSYCOM_GPS_ADO-JEUNES-ADULTES_Notice_Jeunes_DEF.pdf"
+                            target="_blank" rel="noopener"
+                            style="color:var(--primary-color);text-decoration:underline;">Notice</a></li>
+                </ul>
+            </div>
+
+            <div style="text-align:center; margin-top: 16px; margin-bottom: 16px;">
+                <a href="historique.html" class="btn btn-secondary btn-sm" style="display:inline-flex; gap:8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        viewBox="0 0 16 16">
+                        <path
+                            d="M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022l-.074.997zm2.004.45a7.003 7.003 0 0 0-.985-.299l.219-.976c.383.086.76.2 1.126.342l-.36.933zm1.37.71a7.01 7.01 0 0 0-.439-.27l.493-.87a8.025 8.025 0 0 1 .979.654l-.615.789a7.007 7.007 0 0 0-.418-.302zm1.834 1.79a6.99 6.99 0 0 0-.653-.796l.724-.69c.27.285.52.59.747.91l-.818.576zm.744 1.352a7.08 7.08 0 0 0-.214-.468l.893-.45a7.976 7.976 0 0 1 .45 1.088l-.95.313a7.023 7.023 0 0 0-.179-.483zm.53 2.507a6.991 6.991 0 0 0-.1-1.025l.985-.17c.067.386.106.778.116 1.17l-1 .025zm-.131 1.538c.033-.17.06-.339.081-.51l.993.123a7.957 7.957 0 0 1-.23 1.155l-.964-.267c.046-.165.086-.332.12-.501zm-.952 2.379c.184-.29.346-.594.486-.908l.914.405c-.16.36-.345.706-.555 1.038l-.845-.535zm-.964 1.205c.122-.122.239-.248.35-.378l.758.653a8.073 8.073 0 0 1-.401.432l-.707-.707z" />
+                        <path d="M8 1a7 7 0 1 0 4.95 11.95l.707.707A8.001 8.001 0 1 1 8 0v1z" />
+                        <path
+                            d="M7.5 3a.5.5 0 0 1 .5.5v5.21l3.248 1.856a.5.5 0 0 1-.496.868l-3.5-2A.5.5 0 0 1 7 9V3.5a.5.5 0 0 1 .5-.5z" />
+                    </svg>
+                    Historique des actions
+                </a>
+            </div>
+
+            <!-- Aperçu multi-profils lié aux accès d'Émilie -->
+            <p class="section-title">Vues Proche &amp; Soignant (Démo liée)</p>
+            <div class="card" style="padding:16px 18px;">
+                <p style="font-size:0.82rem; color:var(--gray-600); margin-bottom:12px; line-height:1.5;">
+                    Testez directement comment vos contacts autorisés (dans l'onglet <strong>Accès</strong>) visualisent votre capsule :
+                </p>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <button type="button" id="previewProcheBtn" class="btn btn-sm" style="background:#d4f0e8; color:#1a5248; border:1px solid rgba(46,125,110,0.25); font-weight:700; padding:10px 8px; border-radius:10px; cursor:pointer;">
+                        🤝 Vue Proche<br><span style="font-size:0.7rem; font-weight:500;">EVA-2026</span>
+                    </button>
+                    <button type="button" id="previewSoignantBtn" class="btn btn-sm" style="background:#ede7f6; color:#3d2663; border:1px solid rgba(92,61,143,0.25); font-weight:700; padding:10px 8px; border-radius:10px; cursor:pointer;">
+                        🩺 Vue Soignant<br><span style="font-size:0.7rem; font-weight:500;">SAM-2026</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Profil Modal -->
+        <div class="modal-overlay" id="profileModal">
+            <div class="modal-content">
+                <h2 class="modal-title">Faisons connaissance 👋</h2>
+                <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom: 20px;">
+                    Ces informations nous permettront de signer de votre part les messages envoyés à vos contacts.
+                </p>
+                <form id="profileForm">
+                    <div class="form-row" style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                        <div class="form-group">
+                            <label for="prof-firstname">Prénom</label>
+                            <input type="text" id="prof-firstname" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="prof-lastname">Nom de famille</label>
+                            <input type="text" id="prof-lastname" required />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="prof-email">Adresse Email</label>
+                        <input type="email" id="prof-email" placeholder="mail@exemple.fr" />
+                    </div>
+                    <div class="form-group">
+                        <label for="prof-phone">Téléphone</label>
+                        <input type="tel" id="prof-phone" placeholder="06.." />
+                    </div>
+                    <div style="display:flex; gap:12px; margin-top:20px;">
+                        <button type="button" class="btn btn-secondary btn-full" id="closeProfileBtn"
+                            style="background:var(--gray-200); color:var(--gray-600);">Fermer</button>
+                        <button type="submit" class="btn btn-primary btn-full">Enregistrer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Bottom Nav -->
+        <nav class="bottom-nav">
+            <a class="nav-item active" href="dashboard-demo.html">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                    <path
+                        d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146z" />
+                </svg>
+                Accueil
+            </a>
+            <a class="nav-item" href="record.html">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                    <path
+                        d="M0 5a2 2 0 0 1 2-2h7.5a2 2 0 0 1 1.983 1.738l3.11-1.382A1 1 0 0 1 16 4.269v7.462a1 1 0 0 1-1.406.913l-3.111-1.382A2 2 0 0 1 9.5 13H2a2 2 0 0 1-2-2V5z" />
+                </svg>
+                Enregistrer
+            </a>
+            <a class="nav-item" href="access.html">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+                    <path fill-rule="evenodd"
+                        d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z" />
+                    <path d="M4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />
+                </svg>
+                Accès
+            </a>
+            <a class="nav-item" href="about.html">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
+                    <path
+                        d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z" />
+                </svg>
+                À propos
+            </a>
+        </nav>
+
+    </div>
+    <div id="toast" class="toast"></div>
+
+    <script type="module">
+        import { getState, setState, clearState, setRoleSession, seedDemoData, findAccessByShareCode, getUserProfile, saveUserProfile, showToast } from './js/app.js';
+
+        let state = getState();
+        if (!state.name || !state.pin) {
+            // Permettre l'entrée directe en démo si on arrive sur dashboard-demo.html
+            state = { name: 'Émilie', pin: '1234', demo: true };
+            setState(state);
+        } else if (!state.demo) {
+            state = { ...state, demo: true };
+            setState(state);
+        }
+        await seedDemoData();
+        document.getElementById('heroName').textContent = state.name || 'Émilie';
+
+        // Fake previous version meta
+        const VERSIONS = {
+            active: { 
+                date: '24 mars 2026', 
+                title: '✨ Actuelle', 
+                src: 'DAP Marie 24:03:2026.mp4' 
+            },
+            previous: { 
+                date: '10 janvier 2026', 
+                title: '📂 Archivée', 
+                src: 'DAP Emilie 10:01:2026.mp4' 
+            }
+        };
+
+        // Profile logic
+        let userProfile = null;
+        const profileModal = document.getElementById('profileModal');
+        const profileForm = document.getElementById('profileForm');
+
+        async function loadProfile() {
+            userProfile = await getUserProfile(state.name || 'Émilie');
+            // No auto-open in demo to avoid annoying the user
+        }
+        loadProfile();
+
+        document.getElementById('editProfileBtn').addEventListener('click', () => {
+            if (userProfile) {
+                document.getElementById('prof-firstname').value = userProfile.firstName || state.name || 'Émilie';
+                document.getElementById('prof-lastname').value = userProfile.lastName || 'André';
+                document.getElementById('prof-email').value = userProfile.email || 'emilie.a@example.com';
+                document.getElementById('prof-phone').value = userProfile.phone || '06 12 34 56 78';
+            } else {
+                document.getElementById('prof-firstname').value = state.name || 'Émilie';
+                document.getElementById('prof-lastname').value = 'André';
+                document.getElementById('prof-email').value = 'emilie.a@example.com';
+                document.getElementById('prof-phone').value = '06 12 34 56 78';
+            }
+            profileModal.style.display = 'flex';
+        });
+
+        profileForm.addEventListener('submit', async e => {
+            e.preventDefault();
+            const firstName = document.getElementById('prof-firstname').value.trim();
+            const lastName = document.getElementById('prof-lastname').value.trim();
+            const email = document.getElementById('prof-email').value.trim();
+            const phone = document.getElementById('prof-phone').value.trim();
+
+            await saveUserProfile({ userId: state.name || 'Émilie', firstName, lastName, email, phone });
+            userProfile = await getUserProfile(state.name || 'Émilie');
+            profileModal.style.display = 'none';
+            showToast('Profil démo mis à jour ✔️');
+        });
+
+        document.getElementById('closeProfileBtn').addEventListener('click', () => {
+            profileModal.style.display = 'none';
+        });
+
+        const player = document.getElementById('capsulePlayer');
+        const durationChip = document.getElementById('durationChip');
+        const dateChip = document.getElementById('dateChip');
+        const versionChip = document.getElementById('versionChip');
+
+        // Reading duration
+        player.addEventListener('loadedmetadata', () => {
+            const sec = Math.round(player.duration);
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            durationChip.textContent = `⏱ ${m}:${s}`;
+        });
+
+        // Tabs logic in Demo
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const type = btn.dataset.tab;
+
+                // Toggle active state
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+
+                // Change meta
+                dateChip.textContent = `📅 ${VERSIONS[type].date}`;
+                versionChip.textContent = VERSIONS[type].title;
+                
+                // Change video source
+                player.src = VERSIONS[type].src;
+                player.load();
+                player.play().catch(() => { });
+            });
+        });
+
+        // Déconnexion → retour à la page démo
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            sessionStorage.removeItem('capsule_user');
+            window.location.href = 'index-demo.html';
+        });
+
+        // Bouton enregistrer → page d'enregistrement
+        document.getElementById('recordBtn').addEventListener('click', () => {
+            window.location.href = 'record.html';
+        });
+
+        // Aperçu Proche & Soignant lié aux accès d'Émilie
+        document.getElementById('previewProcheBtn').addEventListener('click', async () => {
+            await seedDemoData();
+            const contact = await findAccessByShareCode('EVA-2026');
+            clearState();
+            setRoleSession({
+                role: 'proche',
+                demo: true,
+                accessId: contact ? contact.id : null,
+                contactName: contact ? contact.name : 'Eva VEILLER',
+                contactRole: contact ? contact.role : 'famille',
+                shareCode: 'EVA-2026',
+                patientId: 'Émilie',
+                loggedAt: new Date().toISOString()
+            });
+            window.location.href = 'dashboard-proche.html';
+        });
+
+        document.getElementById('previewSoignantBtn').addEventListener('click', async () => {
+            await seedDemoData();
+            const contact = await findAccessByShareCode('SAM-2026');
+            clearState();
+            setRoleSession({
+                role: 'soignant',
+                demo: true,
+                name: 'Dr. Sam Souci (Démo)',
+                authMethod: 'psc',
+                patientId: 'Émilie',
+                shareCode: contact ? contact.shareCode : 'SAM-2026',
+                loggedAt: new Date().toISOString()
+            });
+            window.location.href = 'dashboard-soignant.html';
+        });
+    </script>
+</body>
+
+</html>

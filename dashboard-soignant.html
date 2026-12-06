@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#5c3d8f" />
+  <title>Espace Soignant — Ma Capsule</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/LogoBleu.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    :root {
+      --soignant-color: #5c3d8f;
+      --soignant-pale: #ede7f6;
+      --soignant-dark: #3d2663;
+    }
+
+    .soignant-header {
+      background: linear-gradient(135deg, #5c3d8f 0%, #3d2663 100%);
+      color: white;
+    }
+
+    .soignant-header h1,
+    .soignant-header .subtitle,
+    .soignant-header .header-back {
+      color: white;
+    }
+
+    .soignant-hero {
+      background: linear-gradient(135deg, #5c3d8f 0%, #3d2663 100%);
+      padding: 26px 20px 32px;
+      text-align: center;
+      color: white;
+    }
+
+    .soignant-hero-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.92);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .soignant-hero h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+
+    .soignant-hero p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin: 0;
+    }
+
+    .soignant-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 99px;
+      padding: 5px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    .patient-header-card {
+      background: white;
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .patient-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--soignant-pale);
+      background: var(--soignant-pale);
+      color: var(--soignant-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .section-card {
+      background: white;
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      margin-bottom: 14px;
+    }
+
+    .section-card h3 {
+      font-size: 0.9rem;
+      color: var(--soignant-color);
+      font-weight: 700;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-card p {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: #3d4f5f;
+      margin: 0;
+    }
+
+    .dap-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 0.84rem;
+      color: #3d4f5f;
+    }
+
+    .dap-item:last-child {
+      border-bottom: none;
+    }
+
+    .dap-label {
+      font-weight: 600;
+      color: var(--soignant-dark);
+      min-width: 100px;
+      flex-shrink: 0;
+    }
+
+    .alert-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff3e0;
+      color: #e65100;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin: 3px;
+    }
+
+    .demo-ribbon {
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      color: white;
+      text-align: center;
+      padding: 7px 16px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: none;
+    }
+
+    .demo-ribbon a {
+      color: white;
+      text-decoration: underline;
+      margin-left: 8px;
+      opacity: 0.9;
+    }
+
+    .access-note {
+      background: #ede7f6;
+      border: 1px solid rgba(92, 61, 143, 0.25);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.82rem;
+      color: var(--soignant-dark);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .directive-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--soignant-pale);
+      color: var(--soignant-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin: 3px;
+    }
+
+    .lookup-card {
+      background: white;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(92, 61, 143, 0.15);
+    }
+
+    .lookup-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .lookup-row input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #d5cde8;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    .patient-pill {
+      border: 1px solid rgba(92, 61, 143, 0.25);
+      background: #f8f5fc;
+      color: var(--soignant-dark);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+
+    .patient-pill.active {
+      background: var(--soignant-color);
+      color: white;
+      border-color: var(--soignant-color);
+    }
+
+    @media print {
+      .demo-ribbon, .soignant-header, .lookup-card, #printBtn { display: none !important; }
+      body { background: white; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Bandeau démo (uniquement si session.demo) -->
+  <div class="demo-ribbon" id="demoRibbon">
+    🎬 Mode démonstration — Espace Soignant
+    <a href="index-demo.html">← Retour à la démo</a>
+  </div>
+
+  <div class="app-shell">
+
+    <!-- Header -->
+    <header class="app-header soignant-header">
+      <div class="logo-wrap" style="background:white;">
+        <img src="icons/LogoBleu.png" alt="Logo Ma Capsule" />
+      </div>
+      <div>
+        <h1>Ma Capsule</h1>
+        <span class="subtitle">Espace Soignant</span>
+      </div>
+      <a href="about.html" class="header-back" title="À propos" style="margin-left:auto; margin-right:4px; text-decoration:none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
+          <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z" />
+        </svg>
+      </a>
+      <button class="header-back" id="logoutBtn" title="Se déconnecter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0v2z" />
+          <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3z" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Hero soignant -->
+    <div class="soignant-hero">
+      <div class="soignant-hero-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="7" r="3.5" fill="#5c3d8f" />
+          <path d="M5 20c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="#5c3d8f" stroke-width="1.8" stroke-linecap="round" fill="none" />
+          <circle cx="17.5" cy="14.5" r="3.5" fill="white" stroke="#5c3d8f" stroke-width="1.5" />
+          <path d="M17.5 12.5v4M15.5 14.5h4" stroke="#5c3d8f" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </div>
+      <h2 id="practitionerGreeting">Espace Soignant</h2>
+      <p>Consultation des directives anticipées d'un patient</p>
+      <div class="soignant-badge" id="soignantAuthBadge">
+        <span>⚕️</span> Connexion Pro Santé Connect
+      </div>
+    </div>
+
+    <!-- Contenu -->
+    <main class="page">
+
+      <!-- Recherche par code patient / sélecteur de dossiers autorisés -->
+      <div class="lookup-card">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--soignant-dark);">
+          🔍 Ouvrir un dossier patient par code d'accès :
+        </div>
+        <form id="patientLookupForm" class="lookup-row">
+          <input type="text" id="lookupCodeInput" placeholder="Ex : SAM-2026" maxlength="20" />
+          <button type="submit" class="btn btn-sm" style="background:var(--soignant-color); color:white; border:none; border-radius:10px; padding:0 14px; font-weight:600; cursor:pointer;">Ouvrir</button>
+        </form>
+        <div id="authorizedPatientsWrap" style="margin-top:10px; display:none;">
+          <div style="font-size:0.74rem; color:#5f7a8e; margin-bottom:6px;">Dossiers avec accès soignant sur cet appareil :</div>
+          <div id="authorizedPatientsList" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+        </div>
+      </div>
+
+      <!-- État vide si aucun patient sélectionné -->
+      <div id="emptyDossierState" class="section-card" style="display:none; text-align:center; padding:28px 20px;">
+        <p style="font-size:1rem; font-weight:700; color:var(--soignant-dark); margin-bottom:8px;">Aucun dossier patient ouvert</p>
+        <p style="margin-bottom:16px;">Saisissez le code d'accès transmis par un patient (ex. depuis la rubrique « Accès ») ou consultez le dossier clinique de démonstration.</p>
+        <button type="button" id="openDemoDossierBtn" class="btn btn-sm" style="background:var(--soignant-color); color:white; border:none; padding:10px 18px; border-radius:10px; font-weight:600; cursor:pointer;">
+          📋 Ouvrir le dossier démo (Émilie André · SAM-2026)
+        </button>
+      </div>
+
+      <!-- Dossier patient complet -->
+      <div id="dossierContent" style="display:none;">
+        <div class="access-note" id="dossierAccessNote">
+          ⚕️ <strong>Accès soignant autorisé.</strong> Vous consultez les directives anticipées de <strong class="patient-name-inline">Émilie André</strong>. Ces informations sont strictement confidentielles.
+        </div>
+
+        <!-- Identité du patient -->
+        <p class="section-title">Patient(e)</p>
+        <div class="patient-header-card">
+          <div class="patient-avatar" id="patientAvatarWrap">É</div>
+          <div>
+            <p id="patientFullName" style="font-weight:700;font-size:1.05rem;margin:0 0 2px;color:#1a2d40;">Émilie André</p>
+            <p id="patientDossierMeta" style="font-size:0.8rem;color:#5f7a8e;margin:0;">Dossier DAP</p>
+            <p id="patientCapsuleStatus" style="font-size:0.78rem;margin:4px 0 0;color:var(--soignant-color);font-weight:600;">● Capsule active</p>
+          </div>
+        </div>
+
+        <!-- Capsule vidéo -->
+        <p class="section-title">Capsule Vidéo</p>
+        <div class="section-card" style="padding:0;overflow:hidden;">
+          <video id="soignantPlayer" controls playsinline preload="metadata" style="width:100%;display:block;background:#000;"></video>
+          <div id="noSoignantVideo" style="display:none; padding:24px; text-align:center; color:#5f7a8e; font-size:0.85rem;">
+            Aucune capsule vidéo déchiffrable disponible pour ce dossier.
+          </div>
+          <div id="soignantVideoChips" style="padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap;"></div>
+        </div>
+
+        <!-- Contenu clinique structuré (dynamique : script réel ou fiche clinique Émilie) -->
+        <div id="clinicalSectionsContainer"></div>
+
+        <!-- Contacts -->
+        <p class="section-title">📞 Personnes autorisées à contacter</p>
+        <div class="section-card" id="soignantContactsBox"></div>
+
+        <!-- Bouton imprimer -->
+        <button id="printBtn" onclick="window.print()" class="btn btn-secondary btn-full"
+          style="margin-bottom: 8px; gap: 8px; display:flex; align-items:center; justify-content:center;">
+          🖨️ Imprimer / Sauvegarder PDF
+        </button>
+      </div>
+
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script type="module">
+    import {
+      requireRoleAuth,
+      getRoleSession,
+      setRoleSession,
+      clearRoleSession,
+      findAccessByShareCode,
+      getAccessList,
+      getUserProfile,
+      getCapsules,
+      getScript,
+      getAllAdminData,
+      seedDemoData,
+      showToast
+    } from './js/app.js';
+    import { decryptData } from './js/crypto.js';
+
+    if (!requireRoleAuth('soignant')) throw new Error('Not authenticated as soignant');
+
+    let session = getRoleSession();
+
+    const ROLE_LABELS = {
+      confiance: 'Confiance',
+      famille: 'Famille / Proche',
+      soignant: 'Soignant'
+    };
+
+    function esc(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderHeader() {
+      document.getElementById('practitionerGreeting').textContent = session.name || 'Espace Soignant';
+      const badge = document.getElementById('soignantAuthBadge');
+      badge.innerHTML = session.authMethod === 'classic'
+        ? '<span>🔐</span> Connexion identifiants professionnels'
+        : '<span>⚕️</span> Connexion Pro Santé Connect';
+
+      document.getElementById('demoRibbon').style.display = session.demo ? 'block' : 'none';
+    }
+
+    async function loadAuthorizedPatientsBar() {
+      const data = await getAllAdminData();
+      const soignantAccesses = data.access.filter(a => a.role === 'soignant' && a.shareCode);
+      const wrap = document.getElementById('authorizedPatientsWrap');
+      const list = document.getElementById('authorizedPatientsList');
+
+      if (soignantAccesses.length === 0) {
+        wrap.style.display = 'none';
+        return;
+      }
+
+      wrap.style.display = 'block';
+      list.innerHTML = '';
+
+      soignantAccesses.forEach(acc => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'patient-pill' + (session.patientId === acc.userId ? ' active' : '');
+        btn.textContent = `${acc.userId} (${acc.shareCode})`;
+        btn.addEventListener('click', () => openPatientByContact(acc));
+        list.appendChild(btn);
+      });
+    }
+
+    async function openPatientByContact(contact) {
+      session = {
+        ...session,
+        demo: contact.userId === 'Émilie',
+        patientId: contact.userId,
+        shareCode: contact.shareCode,
+        wrappedPin: contact.wrappedPin || null
+      };
+      setRoleSession(session);
+      renderHeader();
+      await loadAuthorizedPatientsBar();
+      await renderDossier(contact.userId);
+    }
+
+    async function renderDossier(patientId) {
+      const emptyEl = document.getElementById('emptyDossierState');
+      const dossierEl = document.getElementById('dossierContent');
+
+      if (!patientId) {
+        emptyEl.style.display = 'block';
+        dossierEl.style.display = 'none';
+        return;
+      }
+
+      emptyEl.style.display = 'none';
+      dossierEl.style.display = 'block';
+
+      if (patientId === 'Émilie') {
+        await seedDemoData();
+      }
+
+      const profile = await getUserProfile(patientId);
+      const fullName = profile
+        ? `${profile.firstName || ''} ${profile.lastName || ''}`.trim() || patientId
+        : (patientId === 'Émilie' ? 'Émilie André' : patientId);
+
+      document.querySelectorAll('.patient-name-inline').forEach(el => { el.textContent = fullName; });
+      document.getElementById('patientFullName').textContent = fullName;
+      document.getElementById('patientDossierMeta').textContent = patientId === 'Émilie'
+        ? 'Dossier n° DAP-2026-003 (Démo)'
+        : `Dossier local — ${patientId}`;
+
+      const avatarWrap = document.getElementById('patientAvatarWrap');
+      if (patientId === 'Émilie') {
+        avatarWrap.innerHTML = `<img src="icons/PhotoProfilEmilie.jpg" alt="${esc(fullName)}" style="width:56px;height:56px;object-fit:cover;" />`;
+      } else {
+        avatarWrap.textContent = fullName.slice(0, 1).toUpperCase();
+      }
+
+      // Vidéo
+      await loadPatientVideo(patientId);
+
+      // Directives structurées
+      await renderClinicalSections(patientId);
+
+      // Contacts liés
+      const accessList = await getAccessList(patientId);
+      const contactsBox = document.getElementById('soignantContactsBox');
+      if (accessList.length === 0) {
+        contactsBox.innerHTML = '<div class="dap-item"><span>Aucun contact enregistré.</span></div>';
+      } else {
+        contactsBox.innerHTML = accessList.map(c => {
+          const infoParts = [];
+          if (c.phone) infoParts.push(`<a href="tel:${esc(c.phone)}" style="color:var(--soignant-color);">${esc(c.phone)}</a>`);
+          if (c.email) infoParts.push(`<a href="mailto:${esc(c.email)}" style="color:var(--soignant-color);">${esc(c.email)}</a>`);
+          return `
+            <div class="dap-item">
+              <span class="dap-label">${esc(ROLE_LABELS[c.role] || c.role)} :</span>
+              <span><strong>${esc(c.name)}</strong>${infoParts.length ? ' — ' + infoParts.join(' · ') : ''}</span>
+            </div>`;
+        }).join('');
+      }
+    }
+
+    async function loadPatientVideo(patientId) {
+      const player = document.getElementById('soignantPlayer');
+      const noVid = document.getElementById('noSoignantVideo');
+      const chips = document.getElementById('soignantVideoChips');
+      const statusEl = document.getElementById('patientCapsuleStatus');
+
+      const capsules = await getCapsules(patientId);
+      if (capsules.length > 0 && session.wrappedPin && session.shareCode) {
+        try {
+          const pinBuf = await decryptData(session.wrappedPin, session.shareCode.toUpperCase());
+          const pin = new TextDecoder().decode(pinBuf);
+          const decrypted = await decryptData(capsules[0].encryptedVideo, pin);
+          const blob = new Blob([decrypted], { type: capsules[0].mimeType || 'video/webm' });
+          player.src = URL.createObjectURL(blob);
+          player.style.display = 'block';
+          noVid.style.display = 'none';
+
+          const dateStr = new Date(capsules[0].recordedAt).toLocaleDateString('fr-FR', {
+            day: '2-digit', month: 'long', year: 'numeric'
+          });
+          statusEl.textContent = `● Capsule active · ${dateStr}`;
+          chips.innerHTML = `
+            <span class="directive-chip">📅 ${esc(dateStr)}</span>
+            <span class="directive-chip">🔐 Déchiffrée localement</span>`;
+          return;
+        } catch (e) {
+          console.warn('Soignant video decrypt error:', e);
+        }
+      }
+
+      if (patientId === 'Émilie') {
+        player.src = 'DAP Marie 24:03:2026.mp4';
+        player.style.display = 'block';
+        noVid.style.display = 'none';
+        statusEl.textContent = '● Capsule active · 24 mars 2026';
+        chips.innerHTML = `
+          <span class="directive-chip">📅 24 mars 2026</span>
+          <span class="directive-chip">⏱ Capsule actuelle</span>
+          <span class="directive-chip">🔐 Démo liée</span>`;
+      } else {
+        player.style.display = 'none';
+        noVid.style.display = 'block';
+        statusEl.textContent = '○ Aucune capsule enregistrée';
+        chips.innerHTML = '';
+      }
+    }
+
+    async function renderClinicalSections(patientId) {
+      const container = document.getElementById('clinicalSectionsContainer');
+
+      if (patientId === 'Émilie') {
+        container.innerHTML = `
+          <p class="section-title">🪪 Identification &amp; Traitement</p>
+          <div class="section-card">
+            <div class="dap-item"><span class="dap-label">Pathologie :</span><span>Trouble bipolaire de type 1 — phases maniaques prédominantes</span></div>
+            <div class="dap-item"><span class="dap-label">Traitement :</span><span>Aripiprazole 7 mg (Abilify) + Contraceptif (Optimizette en continu)</span></div>
+            <div class="dap-item"><span class="dap-label">Allergies :</span><span>Aucune connue à ce jour</span></div>
+            <div class="dap-item"><span class="dap-label">Stabilité :</span><span>Stable depuis 2019 — aucune crise depuis cette date</span></div>
+          </div>
+
+          <p class="section-title">🧠 Signes d'alerte &amp; Ressources</p>
+          <div class="section-card">
+            <h3>⚠️ Signes avant-coureurs</h3>
+            <div style="display:flex;flex-wrap:wrap;margin-bottom:14px;">
+              <span class="alert-chip">Insomnie</span>
+              <span class="alert-chip">Logorrhée</span>
+              <span class="alert-chip">Dépenses excessives</span>
+              <span class="alert-chip">Idées de grandeur</span>
+              <span class="alert-chip">Hypersexualité</span>
+            </div>
+            <h3>💡 Ce qui aide à la stabiliser</h3>
+            <p>Cohérence cardiaque · Activité sportive · Activités créatives (art, musique) · Environnement calme et prévisible</p>
+          </div>
+
+          <p class="section-title">📋 Directives de soins (DAP)</p>
+          <div class="section-card">
+            <div class="dap-item"><span class="dap-label" style="color:#c62828;">⛔ Refus :</span><span>Contention physique · Isolement sensoriel total · Hospitalisation au Bon Sauveur d'Albi</span></div>
+            <div class="dap-item"><span class="dap-label" style="color:#2e7d32;">✅ Souhaits :</span><span>Chambre individuelle · Accès musique + téléphone · Activités sportives et artistiques · Ateliers thérapeutiques</span></div>
+            <div class="dap-item"><span class="dap-label">📍 Hôpital :</span><span>Transfert souhaité vers clinique ou hôpital à Toulouse si hospitalisation nécessaire</span></div>
+            <div class="dap-item"><span class="dap-label">🍽️ Alimentaire :</span><span>Attention à la prise de poids en hospitalisation — régime léger souhaité</span></div>
+            <div class="dap-item"><span class="dap-label">💍 Bijoux :</span><span>Ne pas retirer ses bijoux (portés en permanence — pas de risque auto-agressif)</span></div>
+            <div class="dap-item"><span class="dap-label">🚬 Tabac :</span><span>Non fumeuse — si besoin impérieux : cigarette électronique sans nicotine uniquement</span></div>
+            <div class="dap-item"><span class="dap-label">🏠 Logistique :</span><span>Arroser les plantes · Vider le frigo des périssables · Apporter vêtements + nécessaire de toilette</span></div>
+          </div>`;
+        return;
+      }
+
+      const script = await getScript(patientId);
+      if (!script || (!script.section1 && !script.section2 && !script.section3 && !script.section4)) {
+        container.innerHTML = `
+          <p class="section-title">📋 Directives de soins (DAP)</p>
+          <div class="section-card"><p>Le patient n'a pas encore renseigné de script écrit pour ses directives anticipées.</p></div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <p class="section-title">📋 Directives rédigées par le patient</p>
+        ${script.section1 ? `<div class="section-card"><h3>🪪 Identification &amp; Traitement</h3><p>${esc(script.section1)}</p></div>` : ''}
+        ${script.section2 ? `<div class="section-card"><h3>🧠 Signes d'alertes &amp; Ressources</h3><p>${esc(script.section2)}</p></div>` : ''}
+        ${script.section3 ? `<div class="section-card"><h3>📋 Directives de Soins (DAP)</h3><p>${esc(script.section3)}</p></div>` : ''}
+        ${script.section4 ? `<div class="section-card"><h3>💙 Message d'Espoir</h3><p>${esc(script.section4)}</p></div>` : ''}`;
+    }
+
+    document.getElementById('patientLookupForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const code = document.getElementById('lookupCodeInput').value.trim().toUpperCase();
+      if (!code) {
+        showToast('Veuillez saisir un code patient.');
+        return;
+      }
+      let contact = await findAccessByShareCode(code);
+      if (!contact && code === 'SAM-2026') {
+        await seedDemoData();
+        contact = await findAccessByShareCode('SAM-2026');
+      }
+      if (!contact) {
+        showToast('❌ Code introuvable sur cet appareil.');
+        return;
+      }
+      document.getElementById('lookupCodeInput').value = '';
+      await openPatientByContact(contact);
+      showToast(`✅ Dossier de ${contact.userId} ouvert.`);
+    });
+
+    document.getElementById('openDemoDossierBtn').addEventListener('click', async () => {
+      await seedDemoData();
+      const contact = await findAccessByShareCode('SAM-2026');
+      if (contact) {
+        await openPatientByContact(contact);
+      } else {
+        session = { ...session, demo: true, patientId: 'Émilie', shareCode: 'SAM-2026' };
+        setRoleSession(session);
+        renderHeader();
+        await renderDossier('Émilie');
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      const wasDemo = session && session.demo;
+      clearRoleSession();
+      window.location.replace(wasDemo ? 'index-demo.html' : 'index.html');
+    });
+
+    // Init
+    renderHeader();
+    await loadAuthorizedPatientsBar();
+    await renderDossier(session.patientId || (session.demo ? 'Émilie' : null));
+  </script>
+</body>
+
+</html>

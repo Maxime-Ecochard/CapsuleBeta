@@ -1,0 +1,594 @@
+/* ============================================================
+   login.css — Portail d'authentification multi-profils
+   La Capsule — PWA e-santé mentale
+   ============================================================ */
+
+/* ── Variables ──────────────────────────────────────────────── */
+:root {
+  --login-bg-from:    #e8f4f8;
+  --login-bg-to:      #ddeef7;
+  --login-card-bg:    rgba(255, 255, 255, 0.85);
+  --login-card-hover: rgba(255, 255, 255, 0.97);
+  --primary:          #1e4a7a;
+  --primary-light:    #2d6aa0;
+  --primary-pale:     #d4e8f8;
+  --accent-patient:   #1e4a7a;
+  --accent-proche:    #2e7d6e;
+  --accent-soignant:  #5c3d8f;
+  --accent-admin:     #b71c1c;
+  --text-main:        #1a2d40;
+  --text-muted:       #5f7a8e;
+  --text-light:       #8fa8bb;
+  --border-light:     rgba(30, 74, 122, 0.12);
+  --shadow-card:      0 8px 32px rgba(30, 74, 122, 0.10);
+  --shadow-hover:     0 16px 48px rgba(30, 74, 122, 0.18);
+  --radius-lg:        18px;
+  --radius-md:        12px;
+  --radius-sm:        8px;
+  --transition-std:   all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Reset local ────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* ── Page shell ─────────────────────────────────────────────── */
+.login-portal {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background: linear-gradient(160deg, var(--login-bg-from) 0%, var(--login-bg-to) 100%);
+  padding: 32px 16px 100px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ── Header / Logo ──────────────────────────────────────────── */
+.login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 36px;
+  text-align: center;
+}
+
+.login-logo {
+  width: 116px;
+  height: 116px;
+  object-fit: contain;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 4px 12px rgba(30,74,122,0.2));
+  animation: logoPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes logoPop {
+  from { opacity: 0; transform: scale(0.7) translateY(-10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.login-app-name {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -0.5px;
+  margin: 0 0 4px;
+  line-height: 1.15;
+}
+
+.login-app-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+/* ── Vue principale (sélecteur de profils) ──────────────────── */
+.view {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Animation d'entrée/sortie des vues */
+.view {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.view.hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px) scale(0.98);
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-height: 0;
+  overflow: hidden;
+}
+
+.view-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 0 0 24px;
+  letter-spacing: 0.01em;
+}
+
+/* ── Cartes de rôles ────────────────────────────────────────── */
+.role-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.role-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--login-card-bg);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  cursor: pointer;
+  text-align: left;
+  transition: var(--transition-std);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  width: 100%;
+  outline: none;
+  animation: cardSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.role-card:nth-child(1) { animation-delay: 0.05s; }
+.role-card:nth-child(2) { animation-delay: 0.15s; }
+.role-card:nth-child(3) { animation-delay: 0.25s; }
+
+@keyframes cardSlideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.role-card:hover,
+.role-card:focus-visible {
+  background: var(--login-card-hover);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-3px);
+}
+
+.role-card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* Icône du rôle */
+.role-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  flex-shrink: 0;
+}
+
+.role-card[data-role="patient"]  .role-icon { background: #dceefb; }
+.role-card[data-role="proche"]   .role-icon { background: #d4f0e8; }
+.role-card[data-role="soignant"] .role-icon { background: #ede7f6; }
+
+/* Texte */
+.role-card-text { flex: 1; }
+
+.role-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 3px;
+}
+
+.role-card-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Flèche */
+.role-card-arrow {
+  color: var(--text-light);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+.role-card:hover .role-card-arrow { transform: translateX(4px); }
+
+/* ── Formulaires (vues secondaires) ─────────────────────────── */
+.form-view {
+  width: 100%;
+  max-width: 440px;
+}
+
+.form-view-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-light);
+  background: white;
+  color: var(--primary);
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: var(--transition-std);
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(30,74,122,0.08);
+}
+.back-btn:hover { background: var(--primary-pale); transform: translateX(-2px); }
+
+.form-view-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.form-view-role-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.form-view-role-icon.role-patient  { background: #dceefb; }
+.form-view-role-icon.role-proche   { background: #d4f0e8; }
+.form-view-role-icon.role-soignant { background: #ede7f6; }
+
+/* Card conteneur du formulaire */
+.form-card {
+  background: var(--login-card-bg);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ── Inputs ─────────────────────────────────────────────────── */
+.field-group {
+  margin-bottom: 20px;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.field-input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  color: var(--text-main);
+  background: rgba(255,255,255,0.7);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  font-family: inherit;
+}
+.field-input:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(30, 74, 122, 0.12);
+  background: white;
+}
+.field-input::placeholder { color: var(--text-light); }
+
+/* PIN row */
+.pin-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.pin-digit {
+  width: 56px;
+  height: 60px;
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--primary);
+  background: rgba(255,255,255,0.8);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+  -webkit-text-security: disc;
+  caret-color: var(--primary);
+  appearance: none;
+  -moz-appearance: textfield;
+}
+.pin-digit::-webkit-outer-spin-button,
+.pin-digit::-webkit-inner-spin-button { display: none; }
+.pin-digit:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(30, 74, 122, 0.15);
+  transform: scale(1.04);
+}
+.pin-digit.filled {
+  border-color: var(--primary);
+  background: var(--primary-pale);
+}
+
+.pin-hint {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  text-align: center;
+  margin: 8px 0 0;
+}
+
+/* ── Boutons ─────────────────────────────────────────────────── */
+.btn-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 15px 20px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-std);
+  font-family: inherit;
+  letter-spacing: 0.01em;
+}
+
+.btn-patient  { background: var(--accent-patient); color: white; }
+.btn-proche   { background: var(--accent-proche);  color: white; }
+.btn-soignant { background: var(--accent-soignant);color: white; }
+.btn-admin    { background: var(--accent-admin);   color: white; }
+
+.btn-main:hover { opacity: 0.88; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+.btn-main:active { transform: translateY(0) scale(0.98); }
+
+/* Bouton Pro Santé Connect */
+.btn-psc {
+  background: linear-gradient(135deg, #007bff 0%, #0056c7 100%);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.btn-psc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+}
+
+/* Séparateur "ou" */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: var(--text-light);
+  font-size: 0.8rem;
+}
+.divider::before,
+.divider::after { content: ''; flex: 1; height: 1px; background: var(--border-light); }
+
+.link-subtle {
+  display: block;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: pointer;
+  padding: 4px;
+  transition: color 0.2s;
+}
+.link-subtle:hover { color: var(--primary); text-decoration: underline; }
+
+/* Notice sécurité */
+.security-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(30, 74, 122, 0.05);
+  border: 1px solid rgba(30, 74, 122, 0.1);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-top: 20px;
+}
+.security-note-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+.security-note-text { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+/* ── Footer discret ──────────────────────────────────────────── */
+.login-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: rgba(232, 244, 248, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border-light);
+}
+
+.footer-link {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-link:hover { color: var(--text-muted); }
+
+.footer-copyright {
+  font-size: 0.72rem;
+  color: var(--text-light);
+  cursor: default;
+  user-select: none;
+  transition: color 0.2s;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+.footer-copyright:hover { color: var(--text-muted); }
+/* État après 3 clics → indice subtil */
+.footer-copyright.hinting {
+  animation: copyrightPulse 0.4s ease;
+}
+@keyframes copyrightPulse {
+  0%, 100% { color: var(--text-light); }
+  50% { color: var(--accent-admin); }
+}
+
+/* ── Modale Admin ────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 20, 35, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1000;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-sheet {
+  background: white;
+  border-radius: 24px 24px 0 0;
+  padding: 32px 24px 48px;
+  width: 100%;
+  max-width: 480px;
+  transform: translateY(40px);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+.modal-overlay.open .modal-sheet { transform: translateY(0); }
+
+.modal-handle {
+  width: 40px;
+  height: 4px;
+  background: #e0e0e0;
+  border-radius: 2px;
+  margin: 0 auto 24px;
+}
+
+.modal-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent-admin);
+  text-align: center;
+  margin: 0 0 6px;
+}
+.modal-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: #f5f5f5;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: background 0.2s;
+}
+.modal-close:hover { background: #ebebeb; }
+
+/* ── PWA install banner ──────────────────────────────────────── */
+.install-banner {
+  width: 100%;
+  max-width: 440px;
+  background: var(--primary-pale);
+  border: 1px solid rgba(30, 74, 122, 0.2);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin-top: 24px;
+  display: none;
+}
+.install-banner.visible { display: block; animation: cardSlideIn 0.4s ease; }
+.install-banner-text {
+  font-size: 0.82rem;
+  color: var(--primary);
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+.btn-install {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 16px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: var(--transition-std);
+}
+.btn-install:hover { background: var(--primary-light); }
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (min-width: 480px) {
+  .login-portal { justify-content: center; }
+  .login-app-name { font-size: 1.85rem; }
+  .pin-digit { width: 64px; height: 68px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

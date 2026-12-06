@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#b71c1c" />
+  <title>Administration — Ma Capsule</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/LogoBleu.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    :root {
+      --admin-color: #b71c1c;
+      --admin-dark: #7f0000;
+      --admin-pale: #fde8e8;
+    }
+
+    .admin-header {
+      background: linear-gradient(135deg, #b71c1c 0%, #7f0000 100%);
+      color: white;
+    }
+
+    .admin-header h1,
+    .admin-header .subtitle,
+    .admin-header .header-back {
+      color: white;
+    }
+
+    .admin-hero {
+      background: linear-gradient(135deg, #b71c1c 0%, #7f0000 100%);
+      padding: 24px 20px 30px;
+      text-align: center;
+      color: white;
+    }
+
+    .admin-hero-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--admin-color);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--gray-500);
+      font-weight: 600;
+    }
+
+    .admin-card {
+      background: white;
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      margin-bottom: 14px;
+    }
+
+    .admin-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f2f5;
+      font-size: 0.84rem;
+    }
+
+    .admin-row:last-child {
+      border-bottom: none;
+    }
+
+    .code-pill {
+      font-family: monospace;
+      font-weight: 700;
+      background: #f3f6fa;
+      color: #1e4a7a;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+    }
+
+    .admin-actions {
+      display: grid;
+      gap: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <header class="app-header admin-header">
+      <div class="logo-wrap" style="background:white;">
+        <img src="icons/LogoBleu.png" alt="Logo Ma Capsule" />
+      </div>
+      <div>
+        <h1>Administration</h1>
+        <span class="subtitle">Supervision &amp; Diagnostic local</span>
+      </div>
+      <a href="about.html" class="header-back" title="À propos" style="margin-left:auto; margin-right:4px; text-decoration:none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
+          <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z" />
+        </svg>
+      </a>
+      <button class="header-back" id="logoutBtn" title="Se déconnecter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0v2z" />
+          <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3z" />
+        </svg>
+      </button>
+    </header>
+
+    <div class="admin-hero">
+      <div class="admin-hero-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L4 5.5v6.5c0 5.25 3.4 9.75 8 11 4.6-1.25 8-5.75 8-11V5.5L12 2z" fill="#fde8e8" stroke="#b71c1c" stroke-width="1.8" />
+          <path d="M9.5 12l1.8 1.8L15 10" stroke="#b71c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <h2 style="margin:0 0 4px; font-size:1.25rem;">Panneau Administrateur</h2>
+      <p style="margin:0; font-size:0.85rem; opacity:0.9;">Architecture locale zéro-serveur (IndexedDB &amp; PWA)</p>
+    </div>
+
+    <main class="page">
+
+      <div class="info-box" style="margin-bottom:18px;">
+        🛡️ Les vidéos restent chiffrées en AES-GCM par le code PIN des usagers. L'administration locale supervise uniquement les métadonnées techniques, les accès et la configuration PWA.
+      </div>
+
+      <!-- Statistiques locales -->
+      <p class="section-title">État de la base locale</p>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="statProfiles">—</div>
+          <div class="stat-label">Profils locaux</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statCapsules">—</div>
+          <div class="stat-label">Capsules (actives / corb.)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statAccess">—</div>
+          <div class="stat-label">Accès &amp; codes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statScripts">—</div>
+          <div class="stat-label">Scripts DAP</div>
+        </div>
+      </div>
+
+      <!-- Profils et codes de partage -->
+      <p class="section-title">Profils &amp; Codes de partage enregistrés</p>
+      <div class="admin-card" id="accessAuditList">
+        <p style="color:var(--gray-400); font-size:0.85rem; text-align:center;">Chargement…</p>
+      </div>
+
+      <!-- Système & Stockage -->
+      <p class="section-title">Diagnostic PWA &amp; Stockage</p>
+      <div class="admin-card">
+        <div class="admin-row">
+          <span>Stockage navigateur utilisé</span>
+          <strong id="storageInfo">Calcul…</strong>
+        </div>
+        <div class="admin-row">
+          <span>Service Worker</span>
+          <strong id="swStatus">Vérification…</strong>
+        </div>
+        <div class="admin-row">
+          <span>Chiffrement</span>
+          <strong>Web Crypto AES-GCM 256 bits</strong>
+        </div>
+      </div>
+
+      <!-- Outils -->
+      <p class="section-title">Actions d'administration</p>
+      <div class="admin-card admin-actions">
+        <button type="button" class="btn btn-primary btn-full" id="seedDemoBtn">
+          🎬 Initialiser / Vérifier les données de démonstration
+        </button>
+        <a href="index-demo.html" class="btn btn-secondary btn-full" style="text-align:center; text-decoration:none;">
+          🧪 Ouvrir le portail Démo multi-profils
+        </a>
+        <button type="button" class="btn btn-secondary btn-full" id="exportDiagBtn">
+          📥 Exporter un diagnostic JSON (sans données vidéo)
+        </button>
+        <button type="button" class="btn btn-danger btn-full" id="clearSwCacheBtn">
+          🧹 Vider le cache PWA (Service Worker)
+        </button>
+      </div>
+
+      <div style="text-align:center; margin-top:12px;">
+        <a href="changelog.html" style="font-size:0.85rem; color:var(--blue-dark); text-decoration:underline;">Consulter les notes de version</a>
+      </div>
+
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script type="module">
+    import {
+      requireRoleAuth,
+      clearRoleSession,
+      getAllAdminData,
+      seedDemoData,
+      showToast
+    } from './js/app.js';
+
+    if (!requireRoleAuth('admin')) throw new Error('Not authenticated as admin');
+
+    function esc(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    async function refreshAdmin() {
+      const data = await getAllAdminData();
+      const activeCaps = data.capsules.filter(c => !c.deletedAt).length;
+      const trashedCaps = data.capsules.filter(c => !!c.deletedAt).length;
+
+      document.getElementById('statProfiles').textContent = data.profiles.length;
+      document.getElementById('statCapsules').textContent = `${activeCaps} / ${trashedCaps}`;
+      document.getElementById('statAccess').textContent = data.access.length;
+      document.getElementById('statScripts').textContent = data.scripts.length;
+
+      const auditEl = document.getElementById('accessAuditList');
+      if (data.access.length === 0) {
+        auditEl.innerHTML = '<p style="color:var(--gray-400); font-size:0.84rem; text-align:center;">Aucun accès enregistré sur cet appareil.</p>';
+      } else {
+        auditEl.innerHTML = data.access.map(acc => `
+          <div class="admin-row">
+            <div>
+              <strong>${esc(acc.name)}</strong>
+              <div style="font-size:0.75rem; color:var(--gray-500);">Patient : ${esc(acc.userId)} · Rôle : ${esc(acc.role)}</div>
+            </div>
+            <span class="code-pill">${esc(acc.shareCode || '—')}</span>
+          </div>
+        `).join('');
+      }
+
+      if (navigator.storage && navigator.storage.estimate) {
+        try {
+          const est = await navigator.storage.estimate();
+          const usedMb = ((est.usage || 0) / (1024 * 1024)).toFixed(2);
+          const quotaMb = ((est.quota || 0) / (1024 * 1024)).toFixed(0);
+          document.getElementById('storageInfo').textContent = `${usedMb} Mo / ${quotaMb} Mo`;
+        } catch {
+          document.getElementById('storageInfo').textContent = 'Non disponible';
+        }
+      } else {
+        document.getElementById('storageInfo').textContent = 'Non supporté';
+      }
+
+      if ('serviceWorker' in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        document.getElementById('swStatus').textContent = reg && reg.active ? 'Actif ✅' : 'Inactif';
+      } else {
+        document.getElementById('swStatus').textContent = 'Non supporté';
+      }
+    }
+
+    document.getElementById('seedDemoBtn').addEventListener('click', async () => {
+      await seedDemoData();
+      await refreshAdmin();
+      showToast('✅ Données de démonstration vérifiées et synchronisées.');
+    });
+
+    document.getElementById('exportDiagBtn').addEventListener('click', async () => {
+      const data = await getAllAdminData();
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        counts: {
+          profiles: data.profiles.length,
+          capsules: data.capsules.length,
+          access: data.access.length,
+          scripts: data.scripts.length,
+          history: data.history.length
+        },
+        accessMetadata: data.access.map(a => ({
+          userId: a.userId,
+          role: a.role,
+          shareCode: a.shareCode || null,
+          hasWrappedPin: !!a.wrappedPin
+        }))
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ma-capsule-diag-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('📥 Diagnostic exporté.');
+    });
+
+    document.getElementById('clearSwCacheBtn').addEventListener('click', async () => {
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+      showToast('🧹 Cache PWA vidé. Rechargez la page si besoin.');
+      refreshAdmin();
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      clearRoleSession();
+      window.location.replace('index.html');
+    });
+
+    refreshAdmin();
+  </script>
+</body>
+
+</html>
+

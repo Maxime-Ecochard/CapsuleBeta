@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1e4a7a" />
+    <title>Notes de Version — Capsule Vidéo</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="icons/LogoBleu.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        .changelog-container {
+            padding: 20px;
+        }
+
+        .version-card {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .version-card.v3 {
+            border-left-color: #3498db;
+        }
+
+        .version-card.v2 {
+            border-left-color: var(--primary-color);
+        }
+
+        .version-card.v4 {
+            border-left-color: #f39c12;
+            border-style: dashed;
+        }
+
+        .version-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .version-number {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .version-tag {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .tag-stable {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .tag-current {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .tag-future {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .change-category {
+            margin-top: 15px;
+        }
+
+        .change-category h3 {
+            font-size: 1rem;
+            color: var(--gray-600);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .change-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .change-item {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: var(--text-color);
+        }
+
+        .change-item::before {
+            content: "•";
+            position: absolute;
+            left: 5px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .badge-new {
+            background: #4caf50;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        .badge-fix {
+            background: #f44336;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        .badge-upd {
+            background: #2196f3;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-shell">
+        <header class="app-header">
+            <button class="header-back" id="backBtn" title="Retour">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                        d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z" />
+                </svg>
+            </button>
+            <div>
+                <h1>Notes de Version</h1>
+            </div>
+        </header>
+
+        <main class="page">
+            <div class="changelog-container">
+
+                <!-- Version 4 — ACTUELLE -->
+                <div class="version-card v3" style="border-left-color: #27ae60;">
+                    <div class="version-header">
+                        <span class="version-number">Version 4.0</span>
+                        <span class="version-tag tag-current">Actuelle</span>
+                    </div>
+                    <p style="font-size:0.8rem; color:var(--gray-400); margin-bottom:14px;">Mai 2026</p>
+
+                    <div class="change-category">
+                        <h3>🔒 Sécurité & Protection</h3>
+                        <ul class="change-list">
+                            <li class="change-item"><span class="badge-new">NEW</span> <strong>Mode
+                                    Anti-Retour&nbsp;:</strong> Verrouillage de la navigation pour empêcher le retour
+                                accidentel vers l'écran de connexion sans déconnexion explicite.</li>
+                            <li class="change-item"><span class="badge-new">NEW</span>
+                                <strong>Auto-Verrouillage&nbsp;:</strong> Fermeture automatique de la session après 60
+                                secondes passées en arrière-plan pour une protection maximale.
+                            </li>
+                            <li class="change-item"><span class="badge-fix">FIX</span> <strong>Nettoyage de
+                                    sécurité&nbsp;:</strong> Effacement automatique des champs Prénom et PIN à chaque
+                                affichage de l'écran de connexion.</li>
+                        </ul>
+                    </div>
+                    <div class="change-category">
+                        <h3>📝 Script & Mode Téléprompter</h3>
+                        <ul class="change-list">
+                            <li class="change-item"><span class="badge-new">NEW</span> <strong>Page "Mon
+                                    Script"</strong>&nbsp;: Rédigez votre script DAP en 4 sections structurées
+                                (Identification, Signes d'alertes, Directives de Soins, Message d'Espoir) avant
+                                l'enregistrement.</li>
+                            <li class="change-item"><span class="badge-new">NEW</span>
+                                <strong>Auto-sauvegarde</strong>&nbsp;: Le script se sauvegarde automatiquement 2
+                                secondes après chaque modification, avec indicateur d'état en temps réel.</li>
+                            <li class="change-item"><span class="badge-new">NEW</span> <strong>Mode
+                                    Téléprompter</strong>&nbsp;: Activez l'affichage transparent de votre script pendant
+                                l'enregistrement. Le texte défile section par section par-dessus le flux caméra.</li>
+                            <li class="change-item"><span class="badge-new">NEW</span> <strong>Contrôles du
+                                    téléprompter</strong>&nbsp;: Vitesse de défilement ajustable (🐢/🐇), pause/reprise,
+                                navigation entre sections (Préc./Suiv.), tap sur le texte = pause.</li>
+                            <li class="change-item"><span class="badge-upd">UPD</span> Bouton "📝 Préparer mon script"
+                                ajouté sur le tableau de bord.</li>
+                            <li class="change-item"><span class="badge-upd">UPD</span> Lien "Rédiger/Modifier mon
+                                script" visible en bas du guide d'enregistrement.</li>
+                        </ul>
+                    </div>
+                    <div class="change-category">
+                        <h3>🔧 Technique</h3>
+                        <ul class="change-list">
+                            <li class="change-item"><span class="badge-upd">UPD</span> IndexedDB migrée en
+                                <strong>v6</strong> avec nouveau store <code>scripts</code> pour la persistance des
+                                scripts utilisateurs.</li>
+                            <li class="change-item"><span class="badge-upd">UPD</span> Cache PWA mis à jour en
+                                <strong>v4</strong> incluant la nouvelle page <code>script.html</code>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Version 3 -->
+                <div class="version-card v3">
+                    <div class="version-header">
+                        <span class="version-number">Version 3.0</span>
+                        <span class="version-tag tag-stable">Stable</span>
+                    </div>
+                    <div class="change-category">
+                        <h3>Fonctionnalités & Profil</h3>
+                        <ul class="change-list">
+                            <li class="change-item"><span class="badge-new">NEW</span> <strong>Écran de bienvenue
+                                    "Faisons connaissance"</strong>&nbsp;: à la première connexion, recueil de vos
+                                informations (Nom, Prénom, Téléphone et Email) pour personnaliser vos messages et
+                                sécuriser les actions sensibles.</li>
+                            <li class="change-item"><span class="badge-new">NEW</span> Possibilité de prévenir
+                                directement ses contacts (SMS/Email) au moment de l'attribution d'un accès à la capsule.
+                            </li>
+                            <li class="change-item"><span class="badge-upd">UPD</span> Gestion avancée des
+                                contacts&nbsp;: mise à jour dynamique et ajout de champs Email et Téléphone
+                                (facultatifs).</li>
+                            <li class="change-item"><span class="badge-new">NEW</span> Journal d'activités détaillé
+                                (enregistrements, gestion des accès et historiques des modifications).</li>
+                            <li class="change-item"><span class="badge-new">NEW</span> Historique complet des capsules
+                                avec accès à vos 2 dernières vidéos (la version actuelle et la précédente).</li>
+                        </ul>
+                    </div>
+                    <div class="change-category">
+                        <h3>Interface & Sécurité Anti-Crise</h3>
+                        <ul class="change-list">
+                            <li class="change-item"><span class="badge-new">NEW</span> <strong>Friction de
+                                    sécurité&nbsp;:</strong> La suppression d'une capsule et la révocation des accès
+                                exigent désormais la re-saisie de l'Email et du code PIN pour prévenir les actes
+                                accidentels.</li>
+                            <li class="change-item"><span class="badge-new">NEW</span> <strong>Corbeille
+                                    48h&nbsp;:</strong> Conservation temporaire des vidéos supprimées (sas temporel)
+                                pendant 48 heures avant effacement définitif.</li>
+                            <li class="change-item"><span class="badge-new">NEW</span> <strong>Ultime
+                                    recours&nbsp;:</strong> Lors d'une révocation globale, option par défaut pour
+                                conserver le dernier contact ajouté.</li>
+                            <li class="change-item"><span class="badge-upd">UPD</span> Harmonisation totale du thème de
+                                l'application vers la couleur Bleue du logo (barre de statut du téléphone, textes et
+                                boutons).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Version 2 -->
+                <div class="version-card v2">
+                    <div class="version-header">
+                        <span class="version-number">Version 2.0</span>
+                        <span class="version-tag tag-stable">Stable</span>
+                    </div>
+                    <div class="change-category">
+                        <h3>Enregistrement</h3>
+                        <ul class="change-list">
+                            <li class="change-item"><span class="badge-new">NEW</span> Importation de vidéos depuis la
+                                galerie avec horodatage.</li>
+                            <li class="change-item"><span class="badge-new">NEW</span> Option de pause pendant
+                                l'enregistrement direct.</li>
+                            <li class="change-item"><span class="badge-fix">FIX</span> Sauvegarde locale automatique
+                                (résolution des erreurs de stockage).</li>
+                        </ul>
+                    </div>
+                    <div class="change-category">
+                        <h3>Accompagnement</h3>
+                        <ul class="change-list">
+                            <li class="change-item">Tutoriel interactif complet (Écrit, Audio, Vidéo avec avatar).</li>
+                            <li class="change-item">Intégration de la ressource "DAP mon GPS" pour préparer son script.
+                            </li>
+                            <li class="change-item">Création de la section "À propos" et formulaire de contact.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Version 1 -->
+                <div class="version-card v1" style="border-left-color: #95a5a6; opacity: 0.8;">
+                    <div class="version-header">
+                        <span class="version-number">Version 1.0</span>
+                        <span class="version-tag tag-stable">MVP</span>
+                    </div>
+                    <div class="change-category">
+                        <h3>Fondations</h3>
+                        <ul class="change-list">
+                            <li class="change-item">Mise en place de l'enregistrement vidéo direct via caméra.</li>
+                            <li class="change-item">Système de stockage sécurisé local (IndexedDB).</li>
+                            <li class="change-item">Gestion basique des contacts de confiance.</li>
+                            <li class="change-item">Configuration PWA pour installation sur mobile.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.getElementById('backBtn').addEventListener('click', () => {
+            if (document.referrer && document.referrer.includes('about.html')) {
+                window.history.back();
+            } else {
+                window.location.replace('about.html');
+            }
+        });
+    </script>
+
+    <script type="module">
+        import { hasActiveSession } from './js/app.js';
+
+        // Sécurité : Re-vérifier la session si on revient sur la page via le cache
+        window.addEventListener('pageshow', () => {
+            const loggedNow = hasActiveSession();
+            if (sessionStorage.getItem('was_logged') === 'true' && !loggedNow) {
+                window.location.replace('index.html');
+            }
+            if (loggedNow) sessionStorage.setItem('was_logged', 'true');
+        });
+    </script>
+</body>
+
+</html>

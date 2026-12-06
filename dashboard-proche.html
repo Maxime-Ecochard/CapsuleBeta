@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2e7d6e" />
+  <title>Espace Proche — Ma Capsule</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/LogoBleu.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    :root {
+      --proche-color: #2e7d6e;
+      --proche-pale: #d4f0e8;
+      --proche-dark: #1a5248;
+    }
+
+    .proche-header {
+      background: linear-gradient(135deg, #2e7d6e 0%, #1a5248 100%);
+      color: white;
+    }
+
+    .proche-header h1,
+    .proche-header .subtitle,
+    .proche-header .header-back {
+      color: white;
+    }
+
+    .proche-hero {
+      background: linear-gradient(135deg, #2e7d6e 0%, #1a5248 100%);
+      padding: 26px 20px 32px;
+      text-align: center;
+      color: white;
+    }
+
+    .proche-hero-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.92);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .proche-hero h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+
+    .proche-hero p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin: 0;
+    }
+
+    .proche-access-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 99px;
+      padding: 5px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    .contact-card {
+      background: white;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .contact-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--proche-pale);
+      color: var(--proche-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .contact-info { flex: 1; min-width: 0; }
+    .contact-name { font-weight: 700; font-size: 0.98rem; color: #1a2d40; margin: 0 0 2px; }
+    .contact-role { font-size: 0.78rem; color: #5f7a8e; margin: 0; }
+    .contact-detail { font-size: 0.76rem; color: var(--proche-dark); margin: 4px 0 0; }
+
+    .capsule-preview-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      margin-bottom: 16px;
+    }
+
+    .capsule-preview-header {
+      background: var(--proche-pale);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(46, 125, 110, 0.15);
+    }
+
+    .capsule-preview-title {
+      font-weight: 700;
+      color: var(--proche-dark);
+      font-size: 0.92rem;
+    }
+
+    .capsule-date-badge {
+      margin-left: auto;
+      background: var(--proche-color);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    .demo-ribbon {
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      color: white;
+      text-align: center;
+      padding: 7px 16px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: none;
+    }
+    .demo-ribbon a { color: white; text-decoration: underline; margin-left: 8px; opacity: 0.9; }
+
+    .info-section {
+      background: #f8fcfa;
+      border: 1px solid rgba(46, 125, 110, 0.2);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      color: var(--proche-dark);
+      line-height: 1.6;
+    }
+
+    .access-note {
+      background: #fff8e1;
+      border: 1px solid #ffc107;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.82rem;
+      color: #856404;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .switcher-card {
+      background: white;
+      border: 1px solid rgba(46, 125, 110, 0.2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .switcher-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .switcher-pill {
+      border: 1px solid rgba(46, 125, 110, 0.25);
+      background: #f3fbf8;
+      color: var(--proche-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+
+    .switcher-pill.active {
+      background: var(--proche-color);
+      color: white;
+      border-color: var(--proche-color);
+    }
+
+    .dap-summary-box {
+      background: white;
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: #3d4f5f;
+    }
+
+    .dap-summary-box h4 {
+      margin: 10px 0 4px;
+      color: var(--proche-dark);
+      font-size: 0.86rem;
+    }
+    .dap-summary-box h4:first-child { margin-top: 0; }
+  </style>
+</head>
+
+<body>
+  <!-- Bandeau démo (affiché uniquement si demo === true) -->
+  <div class="demo-ribbon" id="demoRibbon">
+    🎬 Mode démonstration — Espace Proche
+    <a href="index-demo.html">← Retour à la démo</a>
+  </div>
+
+  <div class="app-shell">
+
+    <!-- Header -->
+    <header class="app-header proche-header">
+      <div class="logo-wrap" style="background:white;">
+        <img src="icons/LogoBleu.png" alt="Logo Ma Capsule" />
+      </div>
+      <div>
+        <h1>Ma Capsule</h1>
+        <span class="subtitle">Espace Proche</span>
+      </div>
+      <a href="about.html" class="header-back" title="À propos" style="margin-left:auto; margin-right:4px; text-decoration:none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
+          <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z" />
+        </svg>
+      </a>
+      <button class="header-back" id="logoutBtn" title="Se déconnecter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0v2z" />
+          <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3z" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Hero -->
+    <div class="proche-hero">
+      <div class="proche-hero-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none">
+          <circle cx="9" cy="7" r="3.2" fill="#2e7d6e" />
+          <circle cx="17" cy="8" r="2.5" fill="#4caf99" opacity="0.85" />
+          <path d="M2 19c0-3.314 3.134-6 7-6s7 2.686 7 6" stroke="#2e7d6e" stroke-width="1.8" stroke-linecap="round" fill="none" />
+          <path d="M16 14c2.5 0.5 5 2 5 5" stroke="#4caf99" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.75" />
+        </svg>
+      </div>
+      <h2 id="procheGreeting">Espace Proche</h2>
+      <p id="procheRoleSubtitle">Accès autorisé à la capsule de votre proche</p>
+      <div class="proche-access-badge" id="procheAccessBadge">
+        <span>●</span> Accès actif via code de partage
+      </div>
+    </div>
+
+    <!-- Contenu -->
+    <main class="page">
+
+      <!-- Note démo (visible si demo) -->
+      <div class="access-note" id="demoAccessNote" style="display:none;">
+        💡 <strong>Session proche connectée aux accès patient (Démo).</strong> Vous visualisez l'espace tel que
+        <strong id="demoContactName">Eva VEILLER</strong> le voit grâce à son code de partage issu de la liste d'accès d'<strong>Émilie André</strong>.
+      </div>
+
+      <!-- Sélecteur de profil proche en mode démo (lié aux accès réels d'Émilie) -->
+      <div class="switcher-card" id="demoProcheSwitcher" style="display:none;">
+        <div style="font-size:0.78rem; font-weight:700; color:var(--proche-dark);">
+          🔗 Changer de proche autorisé (synchronisé avec « Accès ») :
+        </div>
+        <div class="switcher-pills" id="procheSwitcherPills"></div>
+      </div>
+
+      <!-- Identité du patient -->
+      <p class="section-title">Capsule de</p>
+      <div class="contact-card">
+        <div class="contact-avatar" id="patientAvatarWrap">
+          <span id="patientAvatarInitial">É</span>
+        </div>
+        <div class="contact-info">
+          <p class="contact-name" id="patientFullName">Émilie André</p>
+          <p class="contact-role" id="patientMetaSub">Directives Anticipées en Psychiatrie</p>
+        </div>
+      </div>
+
+      <!-- Capsule vidéo -->
+      <p class="section-title">Sa Capsule Vidéo</p>
+      <div class="capsule-preview-card">
+        <div class="capsule-preview-header">
+          <span style="font-size:1.25rem;">🎬</span>
+          <span class="capsule-preview-title">Capsule vidéo pour le rétablissement</span>
+          <span class="capsule-date-badge" id="capsuleDateBadge">—</span>
+        </div>
+        <div style="padding: 16px;" id="videoBody">
+          <video id="prochePlayer" controls playsinline preload="metadata" style="width:100%; border-radius:10px; background:#000; display:none;"></video>
+          <div id="noVideoPlaceholder" style="display:none; text-align:center; padding:24px 12px; color:#5f7a8e; font-size:0.86rem;">
+            Aucune capsule vidéo enregistrée pour le moment par votre proche.
+          </div>
+          <div id="videoChips" style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;"></div>
+        </div>
+      </div>
+
+      <!-- Directives rédigées (si le patient a un script) -->
+      <div id="dapScriptSection" style="display:none;">
+        <p class="section-title">Repères &amp; Directives partagées</p>
+        <div class="dap-summary-box" id="dapScriptBox"></div>
+      </div>
+
+      <!-- Informations d'accompagnement -->
+      <p class="section-title">Informations importantes</p>
+      <div class="info-section">
+        <strong>🔑 Conditions d'accès :</strong><br>
+        Cet accès vous a été accordé par <span class="patient-inline-name">votre proche</span>. Il vous permet de visionner
+        sa capsule en cas de besoin, notamment lors d'une situation de crise.<br><br>
+        <strong>📋 Que faire avec cette capsule ?</strong><br>
+        Montrez-la à l'équipe soignante, consultez ses directives anticipées, et suivez ses indications pour l'accompagner
+        au mieux.
+      </div>
+
+      <!-- Contacts autorisés / Équipe soignante liée -->
+      <p class="section-title">Équipe &amp; contacts d'urgence autorisés</p>
+      <div id="linkedContactsList"></div>
+
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script type="module">
+    import {
+      requireRoleAuth,
+      getRoleSession,
+      setRoleSession,
+      clearRoleSession,
+      getUserProfile,
+      getAccessList,
+      getCapsules,
+      getScript,
+      seedDemoData,
+      showToast
+    } from './js/app.js';
+    import { decryptData } from './js/crypto.js';
+
+    if (!requireRoleAuth('proche')) throw new Error('Not authenticated as proche');
+
+    let session = getRoleSession();
+
+    const ROLE_LABELS = {
+      confiance: 'Personne de confiance',
+      famille: 'Famille / Proche',
+      soignant: 'Soignant(e)'
+    };
+
+    function esc(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    async function loadProcheView() {
+      session = getRoleSession();
+      const patientId = session.patientId || 'Émilie';
+
+      if (session.demo) {
+        await seedDemoData();
+        document.getElementById('demoRibbon').style.display = 'block';
+        document.getElementById('demoAccessNote').style.display = 'block';
+      }
+
+      // Header & greeting
+      const roleLabel = ROLE_LABELS[session.contactRole] || 'Proche autorisé';
+      document.getElementById('procheGreeting').textContent = `Bonjour, ${session.contactName || 'Proche'}`;
+      document.getElementById('procheRoleSubtitle').textContent = `${roleLabel} — Accès à la capsule`;
+      document.getElementById('procheAccessBadge').innerHTML = `<span>●</span> Code actif : ${esc(session.shareCode || 'AUTORISÉ')}`;
+      document.getElementById('demoContactName').textContent = session.contactName || 'Proche';
+
+      // Patient profile
+      const profile = await getUserProfile(patientId);
+      const patientFullName = profile
+        ? `${profile.firstName || ''} ${profile.lastName || ''}`.trim() || patientId
+        : (patientId === 'Émilie' ? 'Émilie André' : patientId);
+
+      document.getElementById('patientFullName').textContent = patientFullName;
+      document.querySelectorAll('.patient-inline-name').forEach(el => { el.textContent = patientFullName; });
+
+      const avatarWrap = document.getElementById('patientAvatarWrap');
+      if (patientId === 'Émilie') {
+        avatarWrap.innerHTML = `<img src="icons/PhotoProfilEmilie.jpg" alt="${esc(patientFullName)}" style="width:48px;height:48px;object-fit:cover;" />`;
+      } else {
+        avatarWrap.textContent = patientFullName.slice(0, 1).toUpperCase();
+      }
+
+      // Contacts liés (synchronisés avec access.html)
+      const accessList = await getAccessList(patientId);
+      if (session.demo) {
+        renderDemoSwitcher(accessList);
+      }
+      renderLinkedContacts(accessList);
+
+      // Capsule vidéo (réelle déchiffrée ou démo)
+      await loadPatientVideo(patientId);
+
+      // Script DAP (si renseigné par le patient)
+      const script = await getScript(patientId);
+      if (script && (script.section1 || script.section2 || script.section3 || script.section4)) {
+        const box = document.getElementById('dapScriptBox');
+        const parts = [];
+        if (script.section1) parts.push(`<h4>🪪 Identification &amp; Traitement</h4><p>${esc(script.section1)}</p>`);
+        if (script.section2) parts.push(`<h4>🧠 Signes d'alerte &amp; Ressources</h4><p>${esc(script.section2)}</p>`);
+        if (script.section3) parts.push(`<h4>📋 Directives de soins</h4><p>${esc(script.section3)}</p>`);
+        if (script.section4) parts.push(`<h4>💙 Message d'espoir</h4><p>${esc(script.section4)}</p>`);
+        box.innerHTML = parts.join('');
+        document.getElementById('dapScriptSection').style.display = 'block';
+      }
+    }
+
+    function renderDemoSwitcher(accessList) {
+      const proches = accessList.filter(p => p.role === 'confiance' || p.role === 'famille');
+      if (proches.length === 0) return;
+
+      const wrap = document.getElementById('demoProcheSwitcher');
+      const pills = document.getElementById('procheSwitcherPills');
+      pills.innerHTML = '';
+      wrap.style.display = 'block';
+
+      proches.forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'switcher-pill' + ((session.contactName === p.name || session.shareCode === p.shareCode) ? ' active' : '');
+        btn.textContent = `${p.name} (${p.shareCode || 'DÉMO'})`;
+        btn.addEventListener('click', () => {
+          setRoleSession({
+            ...session,
+            accessId: p.id,
+            contactName: p.name,
+            contactRole: p.role,
+            shareCode: p.shareCode || session.shareCode
+          });
+          loadProcheView();
+        });
+        pills.appendChild(btn);
+      });
+    }
+
+    function renderLinkedContacts(accessList) {
+      const listEl = document.getElementById('linkedContactsList');
+      listEl.innerHTML = '';
+
+      // Exclure la personne actuellement connectée pour montrer le reste du réseau
+      const others = accessList.filter(p => p.name !== session.contactName);
+
+      if (others.length === 0 && !session.demo) {
+        listEl.innerHTML = `<div class="info-section">Aucun autre contact enregistré par votre proche.</div>`;
+        return;
+      }
+
+      if (others.length > 0) {
+        others.forEach(p => {
+          const roleLabel = ROLE_LABELS[p.role] || p.role;
+          const initials = p.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+          const card = document.createElement('div');
+          card.className = 'contact-card';
+          const bgStyle = p.role === 'soignant' ? 'background:#ede7f6;color:#5c3d8f;' : '';
+          card.innerHTML = `
+            <div class="contact-avatar" style="${bgStyle}">${esc(initials)}</div>
+            <div class="contact-info">
+              <p class="contact-name">${esc(p.name)}</p>
+              <p class="contact-role">${esc(roleLabel)}</p>
+              ${p.phone ? `<p class="contact-detail">📞 <a href="tel:${esc(p.phone)}" style="color:inherit;">${esc(p.phone)}</a></p>` : ''}
+              ${p.email ? `<p class="contact-detail">✉️ <a href="mailto:${esc(p.email)}" style="color:inherit;">${esc(p.email)}</a></p>` : ''}
+            </div>`;
+          listEl.appendChild(card);
+        });
+      }
+
+      if (session.demo) {
+        const teamExtras = [
+          { initials: 'J', name: 'Julien Comminal', role: 'Infirmier en Pratique Avancée (IPA) — CH Pierre Jamet, Albi', style: '' },
+          { initials: 'S', name: 'Ségolène Gil', role: 'Infirmière en réhabilitation psychosociale — CH Pierre Jamet, Albi', style: 'background:#fff0f5;color:#d81b60;' }
+        ];
+        teamExtras.forEach(m => {
+          const card = document.createElement('div');
+          card.className = 'contact-card';
+          card.innerHTML = `
+            <div class="contact-avatar" style="${m.style}">${m.initials}</div>
+            <div class="contact-info">
+              <p class="contact-name">${m.name}</p>
+              <p class="contact-role">${m.role}</p>
+            </div>`;
+          listEl.appendChild(card);
+        });
+      }
+    }
+
+    async function loadPatientVideo(patientId) {
+      const player = document.getElementById('prochePlayer');
+      const placeholder = document.getElementById('noVideoPlaceholder');
+      const dateBadge = document.getElementById('capsuleDateBadge');
+      const chips = document.getElementById('videoChips');
+
+      const capsules = await getCapsules(patientId);
+      if (capsules.length > 0 && session.wrappedPin && session.shareCode) {
+        try {
+          const pinBuf = await decryptData(session.wrappedPin, session.shareCode.toUpperCase());
+          const pin = new TextDecoder().decode(pinBuf);
+          const decrypted = await decryptData(capsules[0].encryptedVideo, pin);
+          const blob = new Blob([decrypted], { type: capsules[0].mimeType || 'video/webm' });
+          player.src = URL.createObjectURL(blob);
+          player.style.display = 'block';
+          placeholder.style.display = 'none';
+
+          const dateStr = new Date(capsules[0].recordedAt).toLocaleDateString('fr-FR', {
+            day: '2-digit', month: 'long', year: 'numeric'
+          });
+          dateBadge.textContent = dateStr;
+          chips.innerHTML = `
+            <span style="background:#d4f0e8;color:#1a5248;font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:99px;">📅 ${esc(dateStr)}</span>
+            <span style="background:#d4f0e8;color:#1a5248;font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:99px;">🔐 Déchiffrée localement</span>`;
+          return;
+        } catch (err) {
+          console.warn('Could not decrypt patient capsule for proche:', err);
+        }
+      }
+
+      if (session.demo || patientId === 'Émilie') {
+        player.src = 'DAP Marie 24:03:2026.mp4';
+        player.style.display = 'block';
+        placeholder.style.display = 'none';
+        dateBadge.textContent = '24 mars 2026';
+        chips.innerHTML = `
+          <span style="background:#d4f0e8;color:#1a5248;font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:99px;">📅 24 mars 2026</span>
+          <span style="background:#d4f0e8;color:#1a5248;font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:99px;">✨ Capsule actuelle</span>`;
+      } else {
+        player.style.display = 'none';
+        placeholder.style.display = 'block';
+        dateBadge.textContent = 'Aucune capsule';
+        chips.innerHTML = '';
+      }
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      const wasDemo = session && session.demo;
+      clearRoleSession();
+      window.location.replace(wasDemo ? 'index-demo.html' : 'index.html');
+    });
+
+    loadProcheView();
+  </script>
+</body>
+
+</html>

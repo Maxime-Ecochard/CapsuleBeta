@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e4a7a" />
+  <meta name="description"
+    content="Ma Capsule — Enregistrez vos Directives Anticipées en Psychiatrie en toute sécurité. PWA e-santé mentale." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Ma Capsule" />
+  <title>Ma Capsule — Connexion</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/LogoBleuFondBlanc.png" />
+  <link rel="icon" href="icons/LogoBleuFondBlanc.png" type="image/png" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css?v=6" />
+  <link rel="stylesheet" href="css/login.css?v=6" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       PORTAIL PRINCIPAL
+  ════════════════════════════════════════════════════════════ -->
+  <div class="login-portal">
+
+    <!-- ── Header / Branding ─────────────────────────────────── -->
+    <header class="login-header" aria-label="En-tête de l'application">
+      <img src="icons/LogoBleu.png" alt="Logo Ma Capsule" class="login-logo" width="116" height="116" />
+      <h1 class="login-app-name">Ma Capsule</h1>
+      <p class="login-app-subtitle">Directives Anticipées en Psychiatrie</p>
+    </header>
+
+    <!-- ══════════════════════════════════════════════════════════
+         VUE 1 : Sélecteur de profils
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="view-selector" class="view" aria-label="Sélection du profil">
+
+      <p class="view-title">Bienvenue. Qui êtes-vous aujourd'hui&nbsp;?</p>
+
+      <div class="role-cards" role="list">
+
+        <!-- Carte Patient -->
+        <button type="button" class="role-card" data-role="patient" role="listitem" aria-label="Connexion en tant que patient">
+          <div class="role-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="8" r="4" fill="#1e4a7a" />
+              <path d="M4 20c0-4 3.582-7 8-7s8 3 8 7" stroke="#1e4a7a" stroke-width="1.8" stroke-linecap="round"
+                fill="none" />
+              <path d="M12 14.5l1.5 2.5-1.5 1-1.5-1 1.5-2.5z" fill="#d4e8f8" />
+            </svg>
+          </div>
+          <div class="role-card-text">
+            <p class="role-card-title">Je suis utilisateur (Patient)</p>
+            <p class="role-card-desc">Créer, gérer ou consulter ma capsule</p>
+          </div>
+          <span class="role-card-arrow" aria-hidden="true">›</span>
+        </button>
+
+        <!-- Carte Proche -->
+        <button type="button" class="role-card" data-role="proche" role="listitem" aria-label="Connexion en tant que proche">
+          <div class="role-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none">
+              <circle cx="9" cy="7" r="3.2" fill="#2e7d6e" />
+              <circle cx="17" cy="8" r="2.5" fill="#4caf99" opacity="0.85" />
+              <path d="M2 19c0-3.314 3.134-6 7-6s7 2.686 7 6" stroke="#2e7d6e" stroke-width="1.8" stroke-linecap="round"
+                fill="none" />
+              <path d="M16 14c2.5 0.5 5 2 5 5" stroke="#4caf99" stroke-width="1.5" stroke-linecap="round" fill="none"
+                opacity="0.75" />
+            </svg>
+          </div>
+          <div class="role-card-text">
+            <p class="role-card-title">Je suis un proche</p>
+            <p class="role-card-desc">Accéder à la capsule d'un de mes proches</p>
+          </div>
+          <span class="role-card-arrow" aria-hidden="true">›</span>
+        </button>
+
+        <!-- Carte Soignant -->
+        <button type="button" class="role-card" data-role="soignant" role="listitem" aria-label="Connexion en tant que soignant">
+          <div class="role-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="7" r="3.5" fill="#5c3d8f" />
+              <path d="M5 20c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="#5c3d8f" stroke-width="1.8" stroke-linecap="round"
+                fill="none" />
+              <circle cx="17.5" cy="14.5" r="3.5" fill="white" stroke="#5c3d8f" stroke-width="1.5" />
+              <path d="M17.5 12.5v4M15.5 14.5h4" stroke="#5c3d8f" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="role-card-text">
+            <p class="role-card-title">Je suis soignant</p>
+            <p class="role-card-desc">Espace professionnel sécurisé</p>
+          </div>
+          <span class="role-card-arrow" aria-hidden="true">›</span>
+        </button>
+
+      </div>
+
+      <!-- Bannière installation PWA -->
+      <div id="installBanner" class="install-banner" role="complementary" aria-label="Installation de l'application">
+        <p id="installHint" class="install-banner-text">
+          📱 Installez l'application sur votre écran d'accueil pour un accès rapide et hors connexion.
+        </p>
+        <button id="installBtn" class="btn-install" aria-label="Installer l'application sur cet appareil">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"
+            aria-hidden="true">
+            <path
+              d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z" />
+            <path
+              d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 1 0-.708.708l3 3z" />
+          </svg>
+          Installer l'application
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         VUE 2 : Formulaire Patient
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="view-patient" class="view hidden form-view" aria-label="Connexion patient">
+
+      <div class="form-view-header">
+        <button class="back-btn" aria-label="Retour au sélecteur de profils">←</button>
+        <h2 class="form-view-title">Mon espace patient</h2>
+        <span class="form-view-role-icon role-patient" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="8" r="4" fill="#1e4a7a" />
+            <path d="M4 20c0-4 3.582-7 8-7s8 3 8 7" stroke="#1e4a7a" stroke-width="1.8" stroke-linecap="round" fill="none" />
+            <path d="M12 14.5l1.5 2.5-1.5 1-1.5-1 1.5-2.5z" fill="#d4e8f8" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="form-card">
+        <form id="form-patient" autocomplete="off" novalidate>
+
+          <div class="field-group">
+            <label class="field-label" for="patient-name">Votre prénom ou surnom</label>
+            <input class="field-input" type="text" id="patient-name" name="patient-name"
+              placeholder="Comment vous appelez-vous ?" maxlength="40" required autocomplete="off"
+              aria-required="true" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Code PIN (4 chiffres)</label>
+            <div class="pin-row" role="group" aria-label="Saisie du code PIN à 4 chiffres">
+              <input class="pin-digit" type="tel" id="pin1" maxlength="1" pattern="[0-9]" inputmode="numeric"
+                autocomplete="off" aria-label="Chiffre 1 du PIN" />
+              <input class="pin-digit" type="tel" id="pin2" maxlength="1" pattern="[0-9]" inputmode="numeric"
+                autocomplete="off" aria-label="Chiffre 2 du PIN" />
+              <input class="pin-digit" type="tel" id="pin3" maxlength="1" pattern="[0-9]" inputmode="numeric"
+                autocomplete="off" aria-label="Chiffre 3 du PIN" />
+              <input class="pin-digit" type="tel" id="pin4" maxlength="1" pattern="[0-9]" inputmode="numeric"
+                autocomplete="off" aria-label="Chiffre 4 du PIN" />
+            </div>
+            <p class="pin-hint">Ce PIN chiffre vos données localement. Ne l'oubliez pas.</p>
+          </div>
+
+          <button type="submit" class="btn-main btn-patient" id="btn-patient-login">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"
+              aria-hidden="true">
+              <path
+                d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4z" />
+            </svg>
+            Accéder à mon espace
+          </button>
+
+        </form>
+
+        <div class="security-note" role="note" aria-label="Note de sécurité">
+          <span class="security-note-icon">🔒</span>
+          <p class="security-note-text">Vos données ne quittent jamais cet appareil. Tout est chiffré localement avec
+            votre PIN.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         VUE 3 : Formulaire Proche
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="view-proche" class="view hidden form-view" aria-label="Connexion proche">
+
+      <div class="form-view-header">
+        <button class="back-btn" aria-label="Retour au sélecteur de profils">←</button>
+        <h2 class="form-view-title">Accès proche</h2>
+        <span class="form-view-role-icon role-proche" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="9" cy="7" r="3.2" fill="#2e7d6e" />
+            <circle cx="17" cy="8" r="2.5" fill="#4caf99" opacity="0.85" />
+            <path d="M2 19c0-3.314 3.134-6 7-6s7 2.686 7 6" stroke="#2e7d6e" stroke-width="1.8" stroke-linecap="round" fill="none" />
+            <path d="M16 14c2.5 0.5 5 2 5 5" stroke="#4caf99" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.75" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="form-card">
+        <form id="form-proche" autocomplete="off" novalidate>
+
+          <div class="field-group">
+            <label class="field-label" for="proche-code">Code de partage sécurisé</label>
+            <input class="field-input" type="text" id="proche-code" name="proche-code" placeholder="Ex : ABC-12345"
+              maxlength="20" required autocomplete="off" inputmode="text" spellcheck="false" aria-required="true"
+              aria-describedby="proche-code-hint" />
+            <p class="pin-hint" id="proche-code-hint">Ce code vous a été transmis par la personne concernée ou son
+              équipe soignante.</p>
+          </div>
+
+          <button type="submit" class="btn-main btn-proche" id="btn-proche-access">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"
+              aria-hidden="true">
+              <path
+                d="M0 8a4 4 0 0 1 7.465-2H14a.5.5 0 0 1 .354.146l1.5 1.5a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0L13 9.207l-.646.647a.5.5 0 0 1-.708 0L11 9.207l-.646.647a.5.5 0 0 1-.708 0L9 9.207l-.646.647A.5.5 0 0 1 8 10h-.535A4 4 0 0 1 0 8zm4-3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm-1.5 3a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0z" />
+            </svg>
+            Accéder à la capsule
+          </button>
+
+        </form>
+
+        <div class="security-note" role="note" aria-label="Note de sécurité">
+          <span class="security-note-icon">🛡️</span>
+          <p class="security-note-text">L'accès par code garantit que seules les personnes autorisées peuvent consulter
+            les directives anticipées.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         VUE 4 : Formulaire Soignant
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="view-soignant" class="view hidden form-view" aria-label="Connexion soignant">
+
+      <div class="form-view-header">
+        <button class="back-btn" aria-label="Retour au sélecteur de profils">←</button>
+        <h2 class="form-view-title">Espace soignant</h2>
+        <span class="form-view-role-icon role-soignant" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="7" r="3.5" fill="#5c3d8f" />
+            <path d="M5 20c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="#5c3d8f" stroke-width="1.8" stroke-linecap="round" fill="none" />
+            <circle cx="17.5" cy="14.5" r="3.5" fill="white" stroke="#5c3d8f" stroke-width="1.5" />
+            <path d="M17.5 12.5v4M15.5 14.5h4" stroke="#5c3d8f" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="form-card">
+
+        <!-- Mode Pro Santé Connect -->
+        <div id="soignant-psc-box">
+          <div class="field-group">
+            <label class="field-label" for="soignant-psc-code">Code d'accès patient (optionnel)</label>
+            <input class="field-input" type="text" id="soignant-psc-code" placeholder="Ex : SAM-2026"
+              maxlength="20" autocomplete="off" spellcheck="false" />
+            <p class="pin-hint">Laissez vide pour consulter la liste des dossiers autorisés sur cet appareil.</p>
+          </div>
+
+          <button class="btn-main btn-soignant btn-psc" id="btn-psc" type="button"
+            aria-label="Se connecter via Pro Santé Connect">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"
+              aria-hidden="true">
+              <path
+                d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" />
+            </svg>
+            Connexion Pro Santé Connect
+          </button>
+
+          <div class="divider" aria-hidden="true">ou</div>
+
+          <a class="link-subtle" id="link-soignant-classic" role="button" tabindex="0"
+            aria-label="Se connecter avec des identifiants classiques">
+            Connexion avec identifiants classiques
+          </a>
+        </div>
+
+        <!-- Mode Identifiants classiques -->
+        <div id="soignant-classic-box" style="display: none;">
+          <form id="form-soignant-classic" autocomplete="off" novalidate>
+            <div class="field-group">
+              <label class="field-label" for="soignant-id">Identifiant professionnel / RPPS</label>
+              <input class="field-input" type="text" id="soignant-id" placeholder="Ex : dr.souci ou 10100998877"
+                maxlength="50" required autocomplete="off" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="soignant-pass">Mot de passe ou code d'accès</label>
+              <input class="field-input" type="password" id="soignant-pass" placeholder="••••••••"
+                required autocomplete="new-password" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="soignant-classic-code">Code d'accès patient (optionnel)</label>
+              <input class="field-input" type="text" id="soignant-classic-code" placeholder="Ex : SAM-2026"
+                maxlength="20" autocomplete="off" spellcheck="false" />
+            </div>
+
+            <button type="submit" class="btn-main btn-soignant" id="btn-soignant-classic-login">
+              Se connecter à l'espace soignant
+            </button>
+          </form>
+
+          <div class="divider" aria-hidden="true">ou</div>
+
+          <a class="link-subtle" id="link-soignant-psc" role="button" tabindex="0"
+            aria-label="Revenir à Pro Santé Connect">
+            ← Revenir à Pro Santé Connect
+          </a>
+        </div>
+
+        <div class="security-note" role="note" aria-label="Note de sécurité">
+          <span class="security-note-icon">⚕️</span>
+          <p class="security-note-text">L'accès soignant est réservé aux professionnels de santé habilités. Toute
+            connexion est tracée et sécurisée.</p>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+  <!-- /login-portal -->
+
+  <!-- ══════════════════════════════════════════════════════════
+       FOOTER discret (Easter Egg Admin)
+  ═══════════════════════════════════════════════════════════ -->
+  <footer class="login-footer" role="contentinfo">
+    <a href="about.html" class="footer-link">À propos du projet</a>
+    <span aria-hidden="true" style="color: #cdd8e0;">·</span>
+    <!-- Easter Egg : 5 clics rapides → modale Admin -->
+    <span id="copyright" class="footer-copyright" title="© 2026 Capsule" aria-label="Copyright 2026 Capsule" role="button"
+      tabindex="-1">© 2026 Capsule</span>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════════════════
+       MODALE ADMINISTRATION (Easter Egg)
+  ═══════════════════════════════════════════════════════════ -->
+  <div id="modal-admin" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-admin-title"
+    aria-describedby="modal-admin-subtitle">
+    <div class="modal-sheet">
+      <div class="modal-handle" aria-hidden="true"></div>
+
+      <button class="modal-close" id="modal-close-btn" aria-label="Fermer la fenêtre d'administration">✕</button>
+
+      <p class="modal-title" id="modal-admin-title">🔐 Accès Administration</p>
+      <p class="modal-subtitle" id="modal-admin-subtitle">Zone réservée. Identification requise.</p>
+
+      <form id="form-admin" autocomplete="off" novalidate>
+
+        <div class="field-group">
+          <label class="field-label" for="admin-name">Identifiant</label>
+          <input class="field-input" type="text" id="admin-name" name="admin-name"
+            placeholder="Identifiant administrateur" autocomplete="off" required aria-required="true" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="admin-password">Mot de passe</label>
+          <input class="field-input" type="password" id="admin-password" name="admin-password" placeholder="••••••••"
+            autocomplete="new-password" required aria-required="true" />
+        </div>
+
+        <button type="submit" class="btn-main btn-admin" id="btn-admin-login">
+          🔐 Valider l'accès
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Navigation de secours immédiate entre vues (+ détection file://) -->
+  <script>
+    (function () {
+      var views = {
+        selector: document.getElementById('view-selector'),
+        patient:  document.getElementById('view-patient'),
+        proche:   document.getElementById('view-proche'),
+        soignant: document.getElementById('view-soignant')
+      };
+
+      window.__capsuleShowView = function (roleKey) {
+        var target = views[roleKey] || views.selector;
+        Object.keys(views).forEach(function (k) {
+          if (!views[k]) return;
+          if (views[k] === target) {
+            views[k].classList.remove('hidden');
+          } else {
+            views[k].classList.add('hidden');
+          }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      document.querySelectorAll('.role-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          window.__capsuleShowView(card.getAttribute('data-role'));
+        });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            window.__capsuleShowView(card.getAttribute('data-role'));
+          }
+        });
+      });
+
+      document.querySelectorAll('.back-btn').forEach(function (btn) {
+        btn.setAttribute('type', 'button');
+        btn.addEventListener('click', function () {
+          window.__capsuleShowView('selector');
+        });
+      });
+
+      if (window.location.protocol === 'file:' && views.selector) {
+        var warn = document.createElement('div');
+        warn.style.cssText = 'margin-bottom:16px;padding:12px 14px;border-radius:12px;background:#fff8e1;border:1.5px solid #ffc107;color:#856404;font-size:0.82rem;line-height:1.5;width:100%;text-align:left;';
+        warn.innerHTML = '⚠️ <strong>Ouverture locale (file://) détectée.</strong> Les navigateurs bloquent les modules JS et la base chiffrée en <code>file://</code>. Lancez un serveur local (ex&nbsp;: <code>npx serve .</code> ou Live Server) pour utiliser la connexion.';
+        views.selector.insertBefore(warn, views.selector.firstChild);
+      }
+    })();
+  </script>
+
+  <!-- Script module -->
+  <script type="module" src="./js/login.js?v=6"></script>
+
+</body>
+
+</html>
